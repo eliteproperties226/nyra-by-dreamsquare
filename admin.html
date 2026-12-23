@@ -11,9 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Three.js for Cinematic 3D Background Animation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-
     <!-- Firebase App & Firestore SDK (Real-Time Live Sync) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -57,46 +54,26 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Full-Screen Background Video Layer (Matches index.html) */
-        #bg-video-container {
+        /* Static Background Image Layer (image_2.jpeg) */
+        #bg-image-layer {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
             height: 100dvh;
             z-index: 0;
-            overflow: hidden;
             pointer-events: none;
-        }
-
-        #bg-video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #bg-video-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(15, 92, 69, 0.80) 0%,
-                rgba(11, 68, 51, 0.78) 45%,
-                rgba(8, 51, 38, 0.94) 100%
-            );
-        }
-
-        /* 3D Canvas Layer */
-        #bg-3d-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            height: 100dvh;
-            z-index: 1;
-            pointer-events: none;
-            display: block;
+            background-image:
+                linear-gradient(
+                    180deg,
+                    rgba(15, 92, 69, 0.78) 0%,
+                    rgba(11, 68, 51, 0.76) 45%,
+                    rgba(8, 51, 38, 0.94) 100%
+                ),
+                url('image_2.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         /* Glassmorphism Panels (Matches index.html) */
@@ -127,16 +104,8 @@
 </head>
 <body class="font-sans antialiased min-h-screen relative">
 
-    <!-- Background Video (video_1.mp4) -->
-    <div id="bg-video-container" aria-hidden="true">
-        <video id="bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata">
-            <source src="video_1.mp4" type="video/mp4">
-        </video>
-        <div id="bg-video-overlay"></div>
-    </div>
-
-    <!-- 3D Floating Particles & Anaikatti Wireframe Terrain Canvas -->
-    <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+    <!-- Background Image (image_2.jpeg) -->
+    <div id="bg-image-layer" aria-hidden="true"></div>
 
     <!-- LOGIN SCREEN -->
     <div id="login-screen" class="relative z-10 min-h-screen flex items-center justify-center px-4">
@@ -283,7 +252,7 @@
                             <i class="fa-solid fa-download mr-1.5 text-tangerine-300"></i>Download JSON Backup
                         </button>
                         <button type="button" id="reset-defaults-btn" class="w-full py-2.5 px-4 rounded-xl border border-white/25 text-white/80 text-xs font-semibold hover:bg-emeraldbrand-800 transition">
-                            <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset All 73 Plots to Default
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset All 73 Plots to PDF Exact
                         </button>
                     </div>
                 </div>
@@ -297,7 +266,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
                         <h2 class="font-display text-lg font-bold text-white">All 73 Plots Editor (Live Database)</h2>
-                        <p class="text-xs text-tangerine-200/80">Click <strong>Edit</strong> button to open the popup model, or change status directly.</p>
+                        <p class="text-xs text-tangerine-200/80">Exact PDF Layout: Total 1,011.64 Cents • 4,40,669.66 Sq.Ft. • 40,954.43 Sq.M</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <select id="filter-status-select" class="px-3.5 py-2 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-sm text-white focus:outline-none">
@@ -311,12 +280,13 @@
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[820px]">
+                    <table class="w-full text-left border-collapse min-w-[880px]">
                         <thead>
                             <tr class="border-b border-tangerine-400/35 text-xs uppercase tracking-wider text-tangerine-300">
                                 <th class="py-3.5 px-3">Plot No</th>
                                 <th class="py-3.5 px-3">Cents</th>
                                 <th class="py-3.5 px-3">Sq.Ft</th>
+                                <th class="py-3.5 px-3">Sq.M</th>
                                 <th class="py-3.5 px-3">Facing</th>
                                 <th class="py-3.5 px-3">Rate/Cent (L)</th>
                                 <th class="py-3.5 px-3">Est. Total</th>
@@ -414,27 +384,105 @@
             PLOTS_COLLECTION = db.collection('nyra_plots');
         }
 
+        // Exact 73 Plots From NYRA Plot Layout.pdf
         function buildAll73Plots() {
             const facings = ['East', 'North', 'North-East', 'West'];
-            const list = [];
-            for (let i = 1; i <= 73; i++) {
-                const num = String(i).padStart(2, '0');
-                let cents = 12.40, tag = 'Standard Villa Plot';
-                if (i % 12 === 0) { cents = 22.29; tag = 'Grand Twin / Corner Plot'; }
-                else if (i % 9 === 0) { cents = 17.22; tag = 'Premium Forest View'; }
-                else if (i % 7 === 0) { cents = 9.24; tag = 'Compact Retreat Plot'; }
-                list.push({
+            const exactPlots = [
+                { no: 1, sqm: 902.51, sqft: 9711.00, cents: 22.29 },
+                { no: 2, sqm: 560.84, sqft: 6034.64, cents: 13.85 },
+                { no: 3, sqm: 761.54, sqft: 8194.22, cents: 18.81 },
+                { no: 4, sqm: 761.45, sqft: 8193.23, cents: 18.81 },
+                { no: 5, sqm: 763.71, sqft: 8217.56, cents: 18.86 },
+                { no: 6, sqm: 420.83, sqft: 4528.17, cents: 10.40 },
+                { no: 7, sqm: 732.75, sqft: 7884.36, cents: 18.10 },
+                { no: 8, sqm: 848.57, sqft: 9130.63, cents: 20.96 },
+                { no: 9, sqm: 505.00, sqft: 5433.85, cents: 12.47 },
+                { no: 10, sqm: 500.77, sqft: 5388.24, cents: 12.37 },
+                { no: 11, sqm: 499.32, sqft: 5372.72, cents: 12.33 },
+                { no: 12, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 13, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 14, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 15, sqm: 442.80, sqft: 4764.52, cents: 10.94 },
+                { no: 16, sqm: 589.24, sqft: 6340.26, cents: 14.56 },
+                { no: 17, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 18, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 19, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 20, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 21, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 22, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 23, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 24, sqm: 594.52, sqft: 6397.07, cents: 14.69 },
+                { no: 25, sqm: 794.62, sqft: 8550.16, cents: 19.63 },
+                { no: 26, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 27, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 28, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 29, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 30, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 31, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 32, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 33, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 34, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 35, sqm: 795.20, sqft: 8556.35, cents: 19.64 },
+                { no: 36, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 37, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 38, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 39, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 40, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 41, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 42, sqm: 782.68, sqft: 8421.59, cents: 19.33 },
+                { no: 43, sqm: 374.11, sqft: 4025.44, cents: 9.24 },
+                { no: 44, sqm: 393.12, sqft: 4230.00, cents: 9.71 },
+                { no: 45, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 46, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 47, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 48, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 49, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 50, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 51, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 52, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 53, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 54, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 55, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 56, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 57, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 58, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 59, sqm: 393.12, sqft: 4230.00, cents: 9.71 },
+                { no: 60, sqm: 435.21, sqft: 4682.87, cents: 10.75 },
+                { no: 61, sqm: 441.53, sqft: 4750.89, cents: 10.91 },
+                { no: 62, sqm: 625.45, sqft: 6729.89, cents: 15.45 },
+                { no: 63, sqm: 604.05, sqft: 6499.53, cents: 14.92 },
+                { no: 64, sqm: 709.09, sqft: 7629.83, cents: 17.52 },
+                { no: 65, sqm: 812.73, sqft: 8745.00, cents: 20.08 },
+                { no: 66, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 67, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 68, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 69, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 70, sqm: 708.64, sqft: 7625.00, cents: 17.50 },
+                { no: 71, sqm: 609.33, sqft: 6556.41, cents: 15.05 },
+                { no: 72, sqm: 580.97, sqft: 6251.23, cents: 14.35 },
+                { no: 73, sqm: 650.09, sqft: 6995.00, cents: 16.06 }
+            ];
+
+            return exactPlots.map((p) => {
+                const num = String(p.no).padStart(2, '0');
+                let tag = 'Standard Villa Plot';
+                if (p.cents >= 20) tag = 'Grand Twin / Corner Plot';
+                else if (p.cents >= 16) tag = 'Premium Forest View';
+                else if (p.cents >= 13) tag = 'Spacious Villa Plot';
+                else if (p.cents < 11) tag = 'Compact Retreat Plot';
+                return {
                     id: `plot_${num}`,
-                    orderIndex: i,
+                    orderIndex: p.no,
                     plotNo: `Plot ${num}`,
-                    cents,
-                    facing: facings[(i - 1) % facings.length],
+                    sqm: p.sqm,
+                    sqft: p.sqft,
+                    cents: p.cents,
+                    facing: facings[(p.no - 1) % facings.length],
                     rate: 5.50,
                     tag,
                     status: 'Available'
-                });
-            }
-            return list;
+                };
+            });
         }
 
         function showToast(msg) {
@@ -485,10 +533,15 @@
                     const batch = db.batch();
                     buildAll73Plots().forEach(p => batch.set(PLOTS_COLLECTION.doc(p.id), p));
                     await batch.commit();
-                    showToast('All 73 plots uploaded to Firebase!');
+                    showToast('All 73 PDF exact plots uploaded to Firebase!');
                     return;
                 }
-                adminPlotsCache = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const defaults = buildAll73Plots();
+                adminPlotsCache = snapshot.docs.map(doc => {
+                    const d = doc.data();
+                    const match = defaults.find(x => x.orderIndex === d.orderIndex);
+                    return { id: doc.id, ...match, ...d };
+                });
                 renderAdminTable();
             });
         } else {
@@ -556,9 +609,12 @@
             const plot = adminPlotsCache[index];
             if (!plot) return;
 
+            const updatedCents = parseFloat(document.getElementById('edit-cents').value);
             const updates = {
                 plotNo: document.getElementById('edit-plotNo').value.trim(),
-                cents: parseFloat(document.getElementById('edit-cents').value),
+                cents: updatedCents,
+                sqft: parseFloat((updatedCents * 435.6).toFixed(2)),
+                sqm: parseFloat((updatedCents * 40.4686).toFixed(2)),
                 facing: document.getElementById('edit-facing').value,
                 rate: parseFloat(document.getElementById('edit-rate').value),
                 tag: document.getElementById('edit-tag').value.trim() || 'Standard Villa Plot',
@@ -589,7 +645,8 @@
                 if (statusFilter !== 'All' && plot.status !== statusFilter) return;
                 if (searchTxt && !plot.plotNo.toLowerCase().includes(searchTxt) && !plot.tag.toLowerCase().includes(searchTxt)) return;
 
-                const sqft = Math.round(plot.cents * 435.6).toLocaleString('en-IN');
+                const sqftVal = Number(plot.sqft || plot.cents * 435.6).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+                const sqmVal = Number(plot.sqm || plot.cents * 40.4686).toFixed(2);
                 const priceLakhs = (plot.cents * plot.rate).toFixed(2);
                 const priceText = parseFloat(priceLakhs) >= 100 ? `₹${(parseFloat(priceLakhs) / 100).toFixed(2)} Cr` : `₹${priceLakhs} L`;
 
@@ -603,10 +660,11 @@
                 tr.className = 'hover:bg-white/5 transition';
                 tr.innerHTML = `
                     <td class="py-3.5 px-3 font-display font-bold text-white">${plot.plotNo}</td>
-                    <td class="py-3.5 px-3 text-white">${plot.cents.toFixed(2)} C</td>
-                    <td class="py-3.5 px-3 text-xs text-white/70">${sqft}</td>
+                    <td class="py-3.5 px-3 text-white">${Number(plot.cents).toFixed(2)} C</td>
+                    <td class="py-3.5 px-3 text-xs text-white/70">${sqftVal}</td>
+                    <td class="py-3.5 px-3 text-xs text-white/70">${sqmVal}</td>
                     <td class="py-3.5 px-3 text-white/90">${plot.facing}</td>
-                    <td class="py-3.5 px-3 text-tangerine-200">₹${plot.rate.toFixed(2)} L</td>
+                    <td class="py-3.5 px-3 text-tangerine-200">₹${Number(plot.rate).toFixed(2)} L</td>
                     <td class="py-3.5 px-3 font-bold text-tangerine-300">${priceText}</td>
                     <td class="py-3.5 px-3 text-xs text-white/85">${plot.tag}</td>
                     <td class="py-3.5 px-3">
@@ -633,11 +691,14 @@
         document.getElementById('plot-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const newIndex = adminPlotsCache.length + 1;
+            const centsVal = parseFloat(document.getElementById('plot-cents').value);
             const newPlot = {
                 id: `plot_${Date.now()}`,
                 orderIndex: newIndex,
                 plotNo: document.getElementById('plot-no').value.trim(),
-                cents: parseFloat(document.getElementById('plot-cents').value),
+                cents: centsVal,
+                sqft: parseFloat((centsVal * 435.6).toFixed(2)),
+                sqm: parseFloat((centsVal * 40.4686).toFixed(2)),
                 facing: document.getElementById('plot-facing').value,
                 rate: parseFloat(document.getElementById('plot-rate').value),
                 tag: document.getElementById('plot-tag').value.trim() || 'Standard Villa Plot',
@@ -685,77 +746,17 @@
         });
 
         document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
-            if (!confirm('Reset all 73 plots to default available inventory?')) return;
+            if (!confirm('Reset all 73 plots to exact NYRA Plot Layout.pdf measurements?')) return;
             if (PLOTS_COLLECTION) {
                 const batch = db.batch();
                 adminPlotsCache.forEach(p => batch.delete(PLOTS_COLLECTION.doc(p.id)));
                 buildAll73Plots().forEach(p => batch.set(PLOTS_COLLECTION.doc(p.id), p));
                 await batch.commit();
-                showToast('Reset all 73 plots live!');
+                showToast('All 73 plots reset to exact PDF layout!');
             } else {
                 adminPlotsCache = buildAll73Plots();
                 renderAdminTable();
             }
-        });
-
-        // Background Video Autoplay
-        const bgVideo = document.getElementById('bg-video');
-        if (bgVideo) {
-            bgVideo.play().catch(() => {
-                document.addEventListener('touchstart', () => bgVideo.play(), { once: true });
-                document.addEventListener('click', () => bgVideo.play(), { once: true });
-            });
-        }
-
-        // 3D Floating Particles & Terrain (Matches index.html)
-        window.addEventListener('load', function initCinematic3D() {
-            const canvas = document.getElementById('bg-3d-canvas');
-            if (!canvas || typeof THREE === 'undefined') return;
-            let renderer;
-            try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' }); } catch (e) { return; }
-
-            const isMobile = window.innerWidth < 768;
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = isMobile ? 36 : 30;
-            camera.position.y = 4;
-
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-
-            const particleCount = isMobile ? 160 : 380;
-            const geometry = new THREE.BufferGeometry();
-            const positions = new Float32Array(particleCount * 3);
-            const colors = new Float32Array(particleCount * 3);
-            const c1 = new THREE.Color('#F28C28'), c2 = new THREE.Color('#FCD5AC'), c3 = new THREE.Color('#24ad84');
-
-            for (let i = 0; i < particleCount; i++) {
-                positions[i * 3] = (Math.random() - 0.5) * 85;
-                positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
-                positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
-                const mixed = i % 3 === 0 ? c1 : (i % 3 === 1 ? c2 : c3);
-                colors[i * 3] = mixed.r; colors[i * 3 + 1] = mixed.g; colors[i * 3 + 2] = mixed.b;
-            }
-            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-            const particles = new THREE.Points(geometry, new THREE.PointsMaterial({ size: isMobile ? 0.45 : 0.35, vertexColors: true, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false }));
-            scene.add(particles);
-
-            const clock = new THREE.Clock();
-            function animate() {
-                requestAnimationFrame(animate);
-                const elapsed = clock.getElapsedTime();
-                particles.rotation.y = elapsed * 0.03;
-                particles.rotation.x = Math.sin(elapsed * 0.05) * 0.08;
-                renderer.render(scene, camera);
-            }
-            animate();
-
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
         });
     </script>
 </body>
