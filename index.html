@@ -4,28 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="theme-color" content="#0f5c45">
+    <meta name="theme-color" content="#0d261e">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>NYRA by Dreamsquare | DTCP Approved Luxury Villa Plots in Anaikatti, Coimbatore</title>
     <meta name="description" content="Buy DTCP-approved gated villa plots & luxury resort plots in Anaikatti, Coimbatore at NYRA by Dreamsquare starting at ₹5.5 Lakhs per cent. 73 exclusive plots & 100+ resort amenities. Call/WhatsApp 84282 00777 or email eliteproperties.266@gmail.com.">
-    
+    <meta name="keywords" content="Anaikatti, Anaikatti plots, Anaikatti villa plots, plots for sale in Anaikatti, luxury villa plots Anaikatti Coimbatore, DTCP approved plots Anaikatti, resort plots Anaikatti, gated community plots Anaikatti, NYRA by Dreamsquare, Dreamsquare Anaikatti, Anaikatti real estate, land for sale in Anaikatti">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nyra-dreamsquare.web.app/">
+
+    <!-- Local Geo Meta Tags (Anaikatti, Coimbatore) -->
+    <meta name="geo.region" content="IN-TN">
+    <meta name="geo.placename" content="Anaikatti, Coimbatore">
+    <meta name="geo.position" content="11.1066;76.7689">
+    <meta name="ICBM" content="11.1066, 76.7689">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NYRA by Dreamsquare | Luxury Villa Plots in Anaikatti, Coimbatore">
+    <meta property="og:description" content="DTCP-approved gated villa plots & luxury resort community beside Anaikatti Forest, Coimbatore. 73 exclusive plots from 9.24 to 22.29 cents starting at ₹5.5 Lakhs/cent.">
+    <meta property="og:image" content="image_1.png">
+    <meta property="og:url" content="https://nyra-dreamsquare.web.app/">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NYRA by Dreamsquare | Anaikatti Villa Plots, Coimbatore">
+    <meta name="twitter:description" content="73 DTCP-approved gated villa plots & 100+ resort amenities in Anaikatti, Coimbatore. Starting at ₹5.5 Lakhs per cent.">
+    <meta name="twitter:image" content="image_1.png">
+
+    <!-- Google Local Business / Real Estate Schema (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "NYRA by Dreamsquare",
+      "description": "DTCP-approved gated villa plots and luxury resort community in Anaikatti, Coimbatore.",
+      "url": "https://nyra-dreamsquare.web.app/",
+      "telephone": "+918428200777",
+      "email": "eliteproperties.266@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Anaikatti Forest Road",
+        "addressLocality": "Anaikatti, Coimbatore",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "641108",
+        "addressCountry": "IN"
+      },
+      "areaServed": "Anaikatti, Coimbatore",
+      "priceRange": "₹5.5 Lakhs per cent onwards"
+    }
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome for Icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Three.js for Cinematic 3D Background Animation -->
+    <!-- Three.js (3D Image Parallax Backdrop) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 
-    <!-- Firebase App & Firestore SDK (Real-Time Live Sync) -->
+    <!-- Firebase App & Firestore SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
@@ -34,21 +80,20 @@
             theme: {
                 extend: {
                     colors: {
-                        emeraldbrand: {
-                            950: '#083326',
-                            900: '#0b4433',
-                            800: '#0f5c45', /* Primary Emerald */
-                            700: '#147558',
-                            600: '#1a8f6c',
-                            500: '#24ad84',
+                        forest: {
+                            950: '#091813',
+                            900: '#0d261e',
+                            800: '#13372c',
+                            700: '#1c4d3e',
+                            600: '#276552',
                         },
                         tangerine: {
                             100: '#FEEBD6',
                             200: '#FCD5AC',
                             300: '#F9B873',
-                            400: '#F28C28', /* Primary Tangerine */
-                            500: '#D97312',
-                            600: '#B55B0A',
+                            400: '#E88B2E',
+                            500: '#CE7319',
+                            600: '#A9590D',
                         }
                     },
                     fontFamily: {
@@ -62,9 +107,7 @@
     </script>
 
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { box-sizing: border-box; }
 
         html, body {
             width: 100%;
@@ -72,691 +115,432 @@
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            background-color: #0f5c45;
+            background-color: #0d261e;
             color: #FFFFFF;
             touch-action: manipulation;
         }
 
-        /* Full-Screen Background Video Layer */
-        #bg-video-container {
+        /* 3D Image Background Canvas + Fallback */
+        #bg-3d-image-canvas {
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100%;
             height: 100dvh;
             z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        #bg-video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #bg-video-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(15, 92, 69, 0.72) 0%,
-                rgba(11, 68, 51, 0.68) 45%,
-                rgba(8, 51, 38, 0.90) 100%
-            );
-        }
-
-        /* Cinematic 3D Canvas Layer */
-        #bg-3d-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            height: 100dvh;
-            z-index: 1;
             pointer-events: none;
             display: block;
         }
 
-        /* Glassmorphism with Cross-Browser Prefixes */
-        .glass-panel {
-            background: rgba(15, 92, 69, 0.84);
-            background: linear-gradient(145deg, rgba(15, 92, 69, 0.80) 0%, rgba(11, 68, 51, 0.88) 100%);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(242, 140, 40, 0.35);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+        #bg-image-fallback {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(180deg, rgba(13, 38, 30, 0.72) 0%, rgba(13, 38, 30, 0.55) 48%, rgba(9, 24, 19, 0.96) 100%),
+                url('image_2.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass-card {
+            background: rgba(15, 36, 29, 0.68);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
         }
 
         .glass-nav {
-            background: rgba(15, 92, 69, 0.94);
+            background: rgba(13, 38, 30, 0.80);
             -webkit-backdrop-filter: blur(16px);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(242, 140, 40, 0.35);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
         }
 
-        .reveal-3d {
+        .reveal {
             opacity: 0;
-            transform: perspective(1000px) translateY(42px) rotateX(8deg) scale(0.97);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, opacity;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Plot Layout Map Styling */
+        .layout-road-h {
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.08) 0px,
+                rgba(255, 255, 255, 0.08) 18px,
+                transparent 18px,
+                transparent 30px
+            );
+            border-top: 1px dashed rgba(249, 184, 115, 0.45);
+            border-bottom: 1px dashed rgba(249, 184, 115, 0.45);
         }
 
-        .reveal-3d.active-3d {
-            opacity: 1;
-            transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .reveal-3d { opacity: 1; transform: none; transition: none; }
-            .intro-marquee-track { animation: none !important; }
-        }
-
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .tilt-card:hover {
-                border-color: rgba(242, 140, 40, 0.85);
-                box-shadow: 0 22px 50px -15px rgba(242, 140, 40, 0.28);
-            }
-        }
-
-        .text-tangerine-gradient {
-            background: linear-gradient(135deg, #FFFFFF 0%, #FCD5AC 40%, #F28C28 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: #FCD5AC;
-        }
+        .plot-tile-available { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.55); }
+        .plot-tile-reserved  { background: rgba(232, 139, 46, 0.22); border-color: rgba(249, 184, 115, 0.7); }
+        .plot-tile-sold      { background: rgba(244, 63, 94, 0.18);  border-color: rgba(251, 113, 133, 0.55); }
 
         input[type="range"] {
             -webkit-appearance: none;
-            -moz-appearance: none;
             appearance: none;
-            background: rgba(255, 255, 255, 0.28);
-            height: 8px;
+            background: rgba(255, 255, 255, 0.22);
+            height: 6px;
             border-radius: 999px;
             outline: none;
         }
-
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #F9B873, #F28C28);
+            background: #E88B2E;
             border: 3px solid #FFFFFF;
             cursor: pointer;
-            box-shadow: 0 0 14px rgba(242, 140, 40, 0.8);
-            transition: transform 0.15s ease;
-        }
-
-        input[type="range"]::-moz-range-thumb {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #F9B873, #F28C28);
-            border: 3px solid #FFFFFF;
-            cursor: pointer;
-            box-shadow: 0 0 14px rgba(242, 140, 40, 0.8);
-            transition: transform 0.15s ease;
         }
 
         @keyframes introMarquee {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
-
-        .intro-marquee-track {
-            display: flex;
-            width: max-content;
-            animation: introMarquee 36s linear infinite;
-        }
-
-        .intro-marquee-wrapper:hover .intro-marquee-track,
-        .intro-marquee-wrapper:active .intro-marquee-track {
-            animation-play-state: paused;
-        }
-
-        .safe-bottom {
-            padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-        }
-
-        input[type="date"] {
-            color-scheme: dark;
-        }
+        .intro-marquee-track { display: flex; width: max-content; animation: introMarquee 36s linear infinite; }
+        .intro-marquee-wrapper:hover .intro-marquee-track { animation-play-state: paused; }
+        .safe-bottom { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+        input[type="date"] { color-scheme: dark; }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-tangerine-400 selection:text-white">
 
-    <!-- Background Video (video_1.mp4) -->
-    <div id="bg-video-container" aria-hidden="true">
-        <video id="bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata">
-            <source src="video_1.mp4" type="video/mp4">
-        </video>
-        <div id="bg-video-overlay"></div>
-    </div>
-
-    <!-- 3D Floating Particles & Anaikatti Wireframe Terrain Canvas -->
-    <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+    <!-- 3D Image Background Layer -->
+    <div id="bg-image-fallback" aria-hidden="true"></div>
+    <canvas id="bg-3d-image-canvas" aria-hidden="true"></canvas>
 
     <!-- Sticky Navigation Bar -->
     <header class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                    <svg class="w-9 h-9 sm:w-11 sm:h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 140 130" role="img" aria-label="NYRA by Dreamsquare Logo">
-                        <path d="M 96 52 C 94 28, 70 18, 48 24 C 24 31, 16 58, 30 76 C 42 91, 66 86, 70 63" fill="none" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
-                        <path d="M 38 87 C 54 103, 84 98, 96 76" fill="none" stroke="#F28C28" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle cx="31" cy="88" r="4.5" fill="#F28C28"/>
+                    <svg class="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 140 130" role="img" aria-label="NYRA by Dreamsquare Logo">
+                        <path d="M 96 52 C 94 28, 70 18, 48 24 C 24 31, 16 58, 30 76 C 42 91, 66 86, 70 63" fill="none" stroke="#E88B2E" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M 38 87 C 54 103, 84 98, 96 76" fill="none" stroke="#E88B2E" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="31" cy="88" r="4.5" fill="#E88B2E"/>
                         <path d="M 70 62 C 60 63, 52 56, 53 47 C 61 46, 68 52, 70 62 Z" fill="#FFFFFF"/>
-                        <path d="M 70 62 C 65 51, 67 41, 74 37 C 79 44, 77 54, 70 62 Z" fill="#F28C28"/>
+                        <path d="M 70 62 C 65 51, 67 41, 74 37 C 79 44, 77 54, 70 62 Z" fill="#E88B2E"/>
                         <path d="M 70 62 C 74 51, 82 45, 90 46 C 89 55, 80 61, 70 62 Z" fill="#FFFFFF"/>
                         <path d="M 85 102 L 85 73 L 111 100 L 111 16" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <div>
-                        <span class="font-display text-lg sm:text-2xl font-bold tracking-[0.2em] text-white block leading-none">NYRA</span>
-                        <span class="text-[9px] sm:text-xs tracking-[0.24em] text-tangerine-300 uppercase block mt-0.5 sm:mt-1">By Dreamsquare</span>
+                        <span class="font-display text-lg sm:text-xl font-bold tracking-[0.2em] text-white block leading-none">NYRA</span>
+                        <span class="text-[9px] sm:text-[10px] tracking-[0.22em] text-white/75 uppercase block mt-0.5">By Dreamsquare</span>
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-white">
-                    <a href="#overview" class="hover:text-tangerine-400 transition-colors">Overview</a>
-                    <a href="#gallery" class="hover:text-tangerine-400 transition-colors">Gallery</a>
-                    <a href="#available-plots" class="hover:text-tangerine-400 transition-colors">All 73 Plots</a>
-                    <a href="#plots-pricing" class="hover:text-tangerine-400 transition-colors">Calculator</a>
-                    <a href="#amenities" class="hover:text-tangerine-400 transition-colors">100+ Amenities</a>
-                    <a href="#site-visit" class="hover:text-tangerine-400 transition-colors">Site Visit</a>
-                    <a href="admin.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-tangerine-400/70 bg-tangerine-400/15 text-white hover:bg-tangerine-400 font-semibold transition">
-                        <i class="fa-solid fa-user-shield text-xs"></i>
-                        <span>Admin</span>
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/90">
+                    <a href="#overview" class="hover:text-tangerine-300 transition-colors">Overview</a>
+                    <a href="#gallery" class="hover:text-tangerine-300 transition-colors">Gallery</a>
+                    <a href="#plot-layout" class="hover:text-tangerine-300 transition-colors">Plot Layout</a>
+                    <a href="#available-plots" class="hover:text-tangerine-300 transition-colors">All 73 Plots</a>
+                    <a href="#plots-pricing" class="hover:text-tangerine-300 transition-colors">Calculator</a>
+                    <a href="#site-visit" class="hover:text-tangerine-300 transition-colors">Contact</a>
+                    <a href="admin.html" class="text-white/70 hover:text-white transition-colors" title="Admin Panel">
+                        <i class="fa-solid fa-user-shield"></i>
                     </a>
                 </nav>
 
                 <div class="flex items-center gap-2.5 sm:gap-3">
-                    <a href="#site-visit" class="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-tangerine-400 text-white font-semibold text-xs sm:text-sm shadow-lg hover:bg-tangerine-500 transition">
-                        <i class="fa-regular fa-calendar-check"></i>
-                        <span>Book Visit</span>
+                    <a href="#site-visit" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-white text-forest-950 font-semibold text-xs sm:text-sm shadow-lg hover:bg-tangerine-100 transition">
+                        Book Site Visit
                     </a>
-                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-tangerine-400/50 text-white hover:bg-emeraldbrand-700 active:scale-95 transition">
+                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-white/25 text-white hover:bg-forest-800 transition">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-emeraldbrand-950/98 border-t border-tangerine-400/30 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
-            <a href="#overview" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-emeraldbrand-800 hover:text-tangerine-300 font-medium">Overview</a>
-            <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-emeraldbrand-800 hover:text-tangerine-300 font-medium">Gallery</a>
-            <a href="#available-plots" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-emeraldbrand-800 hover:text-tangerine-300 font-medium">All 73 Plots</a>
-            <a href="#plots-pricing" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-emeraldbrand-800 hover:text-tangerine-300 font-medium">Calculator</a>
-            <a href="#amenities" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-emeraldbrand-800 hover:text-tangerine-300 font-medium">100+ Amenities</a>
-            <a href="#site-visit" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-emeraldbrand-800 hover:text-tangerine-300 font-medium">Site Visit</a>
-            <a href="admin.html" class="block px-4 py-3 rounded-xl border border-tangerine-400/60 bg-tangerine-400/15 text-white font-semibold hover:bg-tangerine-400">
+        <div id="mobile-menu" class="hidden lg:hidden bg-forest-950/98 border-t border-white/10 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+            <a href="#overview" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-forest-800 font-medium">Overview</a>
+            <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-forest-800 font-medium">Gallery</a>
+            <a href="#plot-layout" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-forest-800 font-medium">Plot Layout</a>
+            <a href="#available-plots" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-forest-800 font-medium">All 73 Plots</a>
+            <a href="#plots-pricing" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-forest-800 font-medium">Calculator</a>
+            <a href="#site-visit" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-forest-800 font-medium">Book Site Visit</a>
+            <a href="admin.html" class="block px-4 py-3 rounded-xl border border-white/20 text-tangerine-300 font-semibold">
                 <i class="fa-solid fa-user-shield mr-2"></i>Admin Panel
             </a>
         </div>
     </header>
 
-    <!-- Main Content Layer -->
     <main class="relative z-10">
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="relative min-h-[100svh] flex flex-col justify-between pt-28 sm:pt-36 pb-10 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col justify-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+                    <div class="lg:col-span-7 xl:col-span-8">
+                        <div class="flex flex-wrap items-center gap-4 mb-5">
+                            <span class="font-display text-4xl sm:text-6xl font-bold tracking-[0.12em] text-white leading-none">NYRA</span>
+                            <div class="text-xs sm:text-sm text-white/85 leading-snug border-l border-white/30 pl-4">
+                                <p>Live Where Luxury Meets Nature</p>
+                                <p class="text-tangerine-300 font-medium">Luxury Villa Plots in Anaikatti</p>
+                            </div>
+                        </div>
 
-        <!-- 1. HERO / INTRODUCTION SECTION -->
-        <section id="home" class="relative min-h-[100svh] flex flex-col items-center justify-center pt-24 sm:pt-28 pb-14 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-5xl mx-auto text-center">
-                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full glass-panel text-[11px] sm:text-sm font-medium text-white mb-5 sm:mb-6">
-                    <span class="w-2 h-2 rounded-full bg-tangerine-400 animate-pulse"></span>
-                    <span>DTCP-Approved Gated Villa Plots &amp; Resort Community</span>
-                    <span class="text-tangerine-400">•</span>
-                    <span class="text-tangerine-300 font-semibold">Anaikatti, Coimbatore</span>
-                </div>
+                        <h1 class="font-serif font-semibold text-5xl sm:text-7xl lg:text-[5.25rem] leading-[1.02] text-white tracking-tight drop-shadow-md">
+                            Your Private<br>
+                            Hills Sanctuary 
+                        </h1>
 
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-wider leading-tight text-white mb-3 sm:mb-4 drop-shadow-lg">
-                    NYRA <span class="text-tangerine-gradient">BY DREAMSQUARE</span>
-                </h1>
-                <p class="font-serif italic text-xl sm:text-3xl lg:text-4xl text-tangerine-200 mb-5 sm:mb-6 drop-shadow">
-                    Live Where Luxury Meets Nature
-                </p>
-
-                <p class="max-w-2xl mx-auto text-sm sm:text-base lg:text-lg text-white/95 leading-relaxed mb-7 sm:mb-8 drop-shadow">
-                    Nestled beside the serene Anaikatti Forest in Coimbatore, NYRA offers <strong class="text-tangerine-300">73 exclusive villa plots</strong>, custom resort villas, and <strong class="text-tangerine-300">100+ world-class resort amenities</strong> crafted for peaceful living and high-appreciation investment.
-                </p>
-
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-3xl mx-auto mb-8 sm:mb-10">
-                    <div class="glass-panel rounded-2xl p-3 sm:p-5">
-                        <p class="text-[10px] sm:text-xs uppercase tracking-wider text-tangerine-200">Starting Price</p>
-                        <p class="font-display text-base sm:text-2xl lg:text-3xl font-bold text-white mt-1">₹5.5L<span class="text-[10px] sm:text-sm font-sans font-normal text-tangerine-200">/Cent</span></p>
+                        <p class="mt-6 text-sm sm:text-base lg:text-lg text-white/85 font-medium">
+                            73 DTCP-Approved Gated Villa Plots <span class="text-tangerine-400 mx-1.5">•</span> Anaikatti, Coimbatore <span class="text-tangerine-400 mx-1.5">•</span> Starting ₹5.5 Lakhs/Cent
+                        </p>
                     </div>
-                    <div class="glass-panel rounded-2xl p-3 sm:p-5">
-                        <p class="text-[10px] sm:text-xs uppercase tracking-wider text-tangerine-200">Community</p>
-                        <p class="font-display text-base sm:text-2xl lg:text-3xl font-bold text-white mt-1">73 <span class="text-[10px] sm:text-sm font-sans font-normal text-tangerine-200">Plots</span></p>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-3 sm:p-5">
-                        <p class="text-[10px] sm:text-xs uppercase tracking-wider text-tangerine-200">Lifestyle</p>
-                        <p class="font-display text-base sm:text-2xl lg:text-3xl font-bold text-white mt-1">100+ <span class="text-[10px] sm:text-sm font-sans font-normal text-tangerine-200">Amenities</span></p>
-                    </div>
-                </div>
 
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-10 sm:mb-12">
-                    <a href="#available-plots" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-tangerine-400 text-white font-bold text-sm sm:text-base shadow-xl shadow-tangerine-400/25 hover:bg-tangerine-500 active:scale-[0.98] transition">
-                        <i class="fa-solid fa-layer-group"></i>
-                        <span>Explore All 73 Plots</span>
-                    </a>
-                    <a href="#gallery" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-emeraldbrand-800 font-bold text-sm sm:text-base shadow-xl hover:bg-tangerine-100 active:scale-[0.98] transition">
-                        <i class="fa-regular fa-images text-tangerine-500 text-lg"></i>
-                        <span>View Photo Gallery</span>
-                    </a>
+                    <div class="lg:col-span-5 xl:col-span-4 w-full max-w-md lg:ml-auto">
+                        <div class="glass-card rounded-3xl p-6 sm:p-7">
+                            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Anaikatti Forest Plots</h2>
+                            <p class="text-sm text-white/75 mt-1">73 Exclusive Gated Plots (1,011.64 Cents)</p>
+
+                            <div class="inline-flex items-center gap-2 mt-4 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold tracking-wider text-white/90 uppercase">
+                                <span>DTCP Approved</span>
+                                <span class="text-tangerine-400">•</span>
+                                <span>100+ Amenities</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mt-6 pt-5 border-t border-white/15">
+                                <div>
+                                    <p class="text-xs text-white/65">Standard Plot Area:</p>
+                                    <p class="text-sm sm:text-base font-bold text-white mt-0.5">12.40 Cents</p>
+                                    <p class="text-[11px] text-white/60">(5,400 Sq.Ft.)</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-white/65">Starting Price:</p>
+                                    <p class="text-sm sm:text-base font-bold text-tangerine-300 mt-0.5">₹5.5 Lakhs</p>
+                                    <p class="text-[11px] text-white/60">Per Cent</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 grid grid-cols-2 gap-3">
+                                <a href="#plot-layout" class="inline-flex items-center justify-center py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-xs sm:text-sm transition">
+                                    Plot Layout
+                                </a>
+                                <a href="#available-plots" class="inline-flex items-center justify-center py-3 px-4 rounded-xl bg-tangerine-400 hover:bg-tangerine-500 text-white font-bold text-xs sm:text-sm shadow-lg transition">
+                                    All 73 Plots
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="w-full max-w-7xl mx-auto mt-1">
-                <div class="flex items-center justify-between px-1 mb-3">
-                    <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-tangerine-300 font-semibold">
-                        <i class="fa-solid fa-camera mr-1.5"></i>Glimpses of NYRA (10 Views)
+            <div class="max-w-7xl w-full mx-auto mt-12">
+                <div class="flex items-center justify-between px-1 mb-2.5">
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-white/75 font-semibold">
+                        <i class="fa-solid fa-camera text-tangerine-400 mr-1.5"></i>Glimpses of NYRA (10 Views)
                     </span>
-                    <a href="#gallery" class="text-[11px] sm:text-xs text-white hover:text-tangerine-300 underline transition">Open Gallery</a>
+                    <a href="#gallery" class="text-[11px] text-tangerine-300 hover:text-white underline transition">Open Full Gallery</a>
                 </div>
-                <div class="intro-marquee-wrapper overflow-hidden rounded-2xl sm:rounded-3xl glass-panel p-2.5 sm:p-4">
-                    <div id="intro-marquee-track" class="intro-marquee-track gap-3 sm:gap-4"></div>
+                <div class="intro-marquee-wrapper overflow-hidden rounded-2xl bg-forest-950/65 backdrop-blur-md border border-white/10 p-2.5">
+                    <div id="intro-marquee-track" class="intro-marquee-track gap-3"></div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. FULL PHOTO GALLERY SECTION -->
-        <section id="gallery" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
+        <!-- 2. INTERACTIVE DTCP PLOT LAYOUT MAP -->
+        <section id="plot-layout" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-forest-950/88 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.28em] text-tangerine-400 font-semibold">DTCP Layout Plan — Anaikatti</span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
+                            Interactive Plot Layout (01 – 73)
+                        </h2>
+                        <p class="text-white/75 text-sm sm:text-base mt-2">
+                            Total Residential Area: <strong class="text-white">40,954.43 Sq.M</strong> • <strong class="text-tangerine-300">4,40,669.66 Sq.Ft.</strong> • <strong class="text-white">1,011.64 Cents</strong>. Tap any plot to view exact dimensions.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-xs">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300"><i class="fa-solid fa-square text-[9px]"></i> Available</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tangerine-400/20 border border-tangerine-400/50 text-tangerine-300"><i class="fa-solid fa-square text-[9px]"></i> Reserved</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-300"><i class="fa-solid fa-square text-[9px]"></i> Sold</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-4 sm:p-6">
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-tangerine-200 px-3 py-2 rounded-xl layout-road-h mb-4">
+                        <span><i class="fa-solid fa-door-open mr-1.5"></i>Resort Entrance</span>
+                        <span>30 Feet Main Avenue Road</span>
+                        <span>Forest Boundary</span>
+                    </div>
+
+                    <div id="layout-map-grid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 lg:grid-cols-12 gap-2"></div>
+
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-tangerine-200 px-3 py-2 rounded-xl layout-road-h mt-4">
+                        <span>25 Feet Cross Road</span>
+                        <span>Cynosure Clubhouse &amp; Pool Zone</span>
+                        <span>East / North Facing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FULL PHOTO GALLERY SECTION -->
+        <section id="gallery" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-forest-900/85 backdrop-blur-sm">
             <div class="max-w-7xl mx-auto">
                 <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
                     <span class="text-xs uppercase tracking-[0.28em] text-tangerine-400 font-semibold">Visual Tour</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
-                        NYRA <span class="text-tangerine-gradient">Photo Gallery</span>
-                    </h2>
-                    <p class="text-white/90 text-sm sm:text-base mt-3">
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">NYRA Photo Gallery</h2>
+                    <p class="text-white/75 text-sm sm:text-base mt-3">
                         Explore our 10 curated snapshots featuring the grand entrance, forest views, resort amenities, and serene villa plots. Tap any image to zoom.
                     </p>
                 </div>
-
                 <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5"></div>
             </div>
         </section>
 
-        <!-- 3. ALL 73 PLOTS LIVE INVENTORY -->
-        <section id="available-plots" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
+        <!-- 4. ALL 73 PLOTS LIVE INVENTORY -->
+        <section id="available-plots" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-forest-950/90 backdrop-blur-sm">
             <div class="max-w-7xl mx-auto">
                 <div class="text-center max-w-3xl mx-auto mb-8">
                     <span class="text-xs uppercase tracking-[0.28em] text-tangerine-400 font-semibold">Live Layout Status — Plot 01 to Plot 73</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
-                        Available <span class="text-tangerine-gradient">Villa Plots</span>
-                    </h2>
-                    <p class="text-white/90 text-sm sm:text-base mt-3">
-                        Real-time availability synced directly with our sales desk. Search or filter across all 73 exclusive villa plots and enquire via WhatsApp.
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Available Villa Plots</h2>
+                    <p class="text-white/75 text-sm sm:text-base mt-3">
+                        Exact measurements from NYRA Plot Layout PDF synced with real-time availability.
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-6 text-xs sm:text-sm">
-                    <span class="px-3.5 sm:px-4 py-1.5 rounded-full glass-panel text-white font-semibold">
-                        Total: <strong id="count-total" class="text-tangerine-300">73</strong>
-                    </span>
-                    <span class="px-3.5 sm:px-4 py-1.5 rounded-full glass-panel text-white font-semibold">
-                        <i class="fa-solid fa-circle-check text-emerald-300 mr-1.5"></i>Available: <strong id="count-available">73</strong>
-                    </span>
-                    <span class="px-3.5 sm:px-4 py-1.5 rounded-full glass-panel text-white font-semibold">
-                        <i class="fa-solid fa-clock text-tangerine-400 mr-1.5"></i>Reserved: <strong id="count-reserved">0</strong>
-                    </span>
-                    <span class="px-3.5 sm:px-4 py-1.5 rounded-full glass-panel text-white font-semibold">
-                        <i class="fa-solid fa-ban text-rose-300 mr-1.5"></i>Sold: <strong id="count-sold">0</strong>
-                    </span>
+                    <span class="px-4 py-1.5 rounded-full glass-card text-white font-semibold">Total: <strong id="count-total" class="text-tangerine-300">73</strong></span>
+                    <span class="px-4 py-1.5 rounded-full glass-card text-white font-semibold"><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Available: <strong id="count-available">73</strong></span>
+                    <span class="px-4 py-1.5 rounded-full glass-card text-white font-semibold"><i class="fa-solid fa-clock text-tangerine-400 mr-1.5"></i>Reserved: <strong id="count-reserved">0</strong></span>
+                    <span class="px-4 py-1.5 rounded-full glass-card text-white font-semibold"><i class="fa-solid fa-ban text-rose-400 mr-1.5"></i>Sold: <strong id="count-sold">0</strong></span>
                 </div>
 
                 <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
                     <div class="flex flex-wrap items-center justify-center gap-2">
                         <button type="button" data-filter="All" class="plot-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tangerine-400 text-white transition">All Plots</button>
-                        <button type="button" data-filter="Available" class="plot-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium glass-panel text-white hover:border-tangerine-400 transition">Available</button>
-                        <button type="button" data-filter="Reserved" class="plot-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium glass-panel text-white hover:border-tangerine-400 transition">Reserved</button>
-                        <button type="button" data-filter="Sold" class="plot-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium glass-panel text-white hover:border-tangerine-400 transition">Sold</button>
+                        <button type="button" data-filter="Available" class="plot-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium glass-card text-white hover:border-tangerine-400 transition">Available</button>
+                        <button type="button" data-filter="Reserved" class="plot-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium glass-card text-white hover:border-tangerine-400 transition">Reserved</button>
+                        <button type="button" data-filter="Sold" class="plot-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium glass-card text-white hover:border-tangerine-400 transition">Sold</button>
                     </div>
-
                     <div class="w-full md:w-72">
-                        <input type="text" id="user-plot-search" placeholder="Search Plot No (e.g. Plot 12, East)..." class="w-full px-4 py-2.5 rounded-full glass-panel text-sm text-white placeholder-white/60 focus:outline-none focus:border-tangerine-400">
+                        <input type="text" id="user-plot-search" placeholder="Search Plot No (e.g. Plot 12, East)..." class="w-full px-4 py-2.5 rounded-full bg-forest-950/90 border border-white/20 text-sm text-white placeholder-white/50 focus:outline-none focus:border-tangerine-400">
                     </div>
                 </div>
 
-                <div id="live-plots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+                <div id="live-plots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
             </div>
         </section>
 
-        <!-- 4. PROJECT HIGHLIGHTS -->
-        <section id="overview" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
+        <!-- 5. PROJECT HIGHLIGHTS -->
+        <section id="overview" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-forest-900/88 backdrop-blur-sm">
             <div class="max-w-7xl mx-auto">
                 <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
                     <span class="text-xs uppercase tracking-[0.28em] text-tangerine-400 font-semibold">Crafted in Nature's Opulence</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
-                        Why Invest in <span class="text-tangerine-gradient">NYRA Anaikatti</span>
-                    </h2>
-                    <p class="text-white/90 text-sm sm:text-base mt-3">
-                        Spanning 1,011.64 cents of lush green terrain in Coimbatore's most sought-after eco-luxury destination, engineered with modern infrastructure and clear legal titles.
-                    </p>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Why Invest in NYRA Anaikatti</h2>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl mb-5">
-                            <i class="fa-solid fa-map-location-dot"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">73 Exclusive Villa Plots</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">
-                            Thoughtfully planned layout totaling <strong class="text-white">1,011.64 cents</strong>. Standard plots measure <strong class="text-tangerine-300">12.40 Cents (5,400 sq.ft.)</strong>, with larger twin &amp; corner plots up to 22.29 cents.
-                        </p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl mb-5">
-                            <i class="fa-solid fa-file-shield"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">DTCP Approved &amp; Clear Title</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">
-                            DTCP-approved residential layout with transparent documentation, immediate registration readiness, and hassle-free <strong class="text-tangerine-300">bank loan assistance</strong>.
-                        </p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl mb-5">
-                            <i class="fa-solid fa-house-chimney-window"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Custom Villas &amp; Resort Stay</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">
-                            Build your dream weekend villa with our <strong class="text-tangerine-300">in-house architectural &amp; construction team</strong>, or enjoy curated pool villas and resort hospitality right inside the estate.
-                        </p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl mb-5">
-                            <i class="fa-solid fa-road"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">30ft &amp; 25ft Wide Tar Roads</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">
-                            Grandeur entrance archway with restricted vehicular movement, internal buggy pathways, <strong class="text-tangerine-300">30-feet main roads</strong>, and 25-feet cross roads with EV charging docks.
-                        </p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl mb-5">
-                            <i class="fa-solid fa-lightbulb"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Smart Eco-Infrastructure</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">
-                            Equipped with <strong class="text-tangerine-300">smart street lighting</strong>, dedicated electrical power lines, reliable water supply systems, rainwater harvesting, and central biodegradable STP plants.
-                        </p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl mb-5">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">24/7 Gated Security</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">
-                            Fully compounded gated community with round-the-clock security checkpoints, valet services, secluded driver quarters, and emergency medical support on campus.
-                        </p>
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    <div class="reveal glass-card rounded-3xl p-6 sm:p-7"><div class="w-12 h-12 rounded-2xl bg-tangerine-400/15 border border-tangerine-400/40 flex items-center justify-center text-tangerine-300 text-xl mb-5"><i class="fa-solid fa-map-location-dot"></i></div><h3 class="font-display text-lg font-bold text-white mb-2">73 Exclusive Villa Plots</h3><p class="text-sm text-white/75 leading-relaxed">Totaling <strong class="text-white">1,011.64 cents</strong>. Standard plots are <strong class="text-tangerine-300">12.40 Cents (5,400 sq.ft.)</strong>, up to 22.29 cents.</p></div>
+                    <div class="reveal glass-card rounded-3xl p-6 sm:p-7"><div class="w-12 h-12 rounded-2xl bg-tangerine-400/15 border border-tangerine-400/40 flex items-center justify-center text-tangerine-300 text-xl mb-5"><i class="fa-solid fa-file-shield"></i></div><h3 class="font-display text-lg font-bold text-white mb-2">DTCP Approved &amp; Clear Title</h3><p class="text-sm text-white/75 leading-relaxed">DTCP-approved residential layout with clear titles, immediate registration readiness, and bank loan support.</p></div>
+                    <div class="reveal glass-card rounded-3xl p-6 sm:p-7"><div class="w-12 h-12 rounded-2xl bg-tangerine-400/15 border border-tangerine-400/40 flex items-center justify-center text-tangerine-300 text-xl mb-5"><i class="fa-solid fa-house-chimney-window"></i></div><h3 class="font-display text-lg font-bold text-white mb-2">Custom Villas &amp; Resort Stay</h3><p class="text-sm text-white/75 leading-relaxed">Build your weekend villa with our architectural team or enjoy pool villas and resort hospitality on campus.</p></div>
+                    <div class="reveal glass-card rounded-3xl p-6 sm:p-7"><div class="w-12 h-12 rounded-2xl bg-tangerine-400/15 border border-tangerine-400/40 flex items-center justify-center text-tangerine-300 text-xl mb-5"><i class="fa-solid fa-road"></i></div><h3 class="font-display text-lg font-bold text-white mb-2">30ft &amp; 25ft Wide Tar Roads</h3><p class="text-sm text-white/75 leading-relaxed">Grand entrance archway, internal buggy pathways, 30-feet main roads, 25-feet cross roads, and EV charging docks.</p></div>
+                    <div class="reveal glass-card rounded-3xl p-6 sm:p-7"><div class="w-12 h-12 rounded-2xl bg-tangerine-400/15 border border-tangerine-400/40 flex items-center justify-center text-tangerine-300 text-xl mb-5"><i class="fa-solid fa-lightbulb"></i></div><h3 class="font-display text-lg font-bold text-white mb-2">Smart Eco-Infrastructure</h3><p class="text-sm text-white/75 leading-relaxed">Smart street lighting, dedicated power lines, water supply, rainwater harvesting, and central biodegradable STP.</p></div>
+                    <div class="reveal glass-card rounded-3xl p-6 sm:p-7"><div class="w-12 h-12 rounded-2xl bg-tangerine-400/15 border border-tangerine-400/40 flex items-center justify-center text-tangerine-300 text-xl mb-5"><i class="fa-solid fa-shield-halved"></i></div><h3 class="font-display text-lg font-bold text-white mb-2">24/7 Gated Security</h3><p class="text-sm text-white/75 leading-relaxed">Compounded gated community with 24/7 checkpoints, valet services, driver quarters, and emergency medical support.</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. INTERACTIVE PLOT CALCULATOR -->
-        <section id="plots-pricing" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
+        <!-- 6. PLOT CALCULATOR -->
+        <section id="plots-pricing" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-forest-950/90 backdrop-blur-sm">
             <div class="max-w-5xl mx-auto">
-                <div class="glass-panel rounded-3xl p-5 sm:p-10 lg:p-12 border border-tangerine-400/50">
-                    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                <div class="reveal glass-card rounded-3xl p-6 sm:p-10 lg:p-12">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
                         <span class="text-xs uppercase tracking-[0.28em] text-tangerine-400 font-semibold">Transparent Pricing Estimator</span>
-                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
-                            Plot Size &amp; <span class="text-tangerine-gradient">Investment Calculator</span>
-                        </h2>
-                        <p class="text-white/90 text-sm sm:text-base mt-2">
-                            Slide or choose a plot configuration to estimate your base plot investment at <strong class="text-tangerine-300">₹5.5 Lakhs per cent</strong>.
-                        </p>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Plot Size &amp; Investment Calculator</h2>
+                        <p class="text-white/75 text-sm sm:text-base mt-2">Estimate your base plot investment at <strong class="text-tangerine-300">₹5.5 Lakhs per cent</strong>.</p>
                     </div>
-
                     <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-7">
-                        <button type="button" data-cents="9.24" class="preset-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/30 text-white hover:border-tangerine-400 transition">Compact (9.24 Cents)</button>
-                        <button type="button" data-cents="12.40" class="preset-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tangerine-400 text-white border border-tangerine-400 transition">Standard (12.40 Cents)</button>
-                        <button type="button" data-cents="17.22" class="preset-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/30 text-white hover:border-tangerine-400 transition">Premium (17.22 Cents)</button>
-                        <button type="button" data-cents="22.29" class="preset-btn px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/30 text-white hover:border-tangerine-400 transition">Grand Corner (22.29 Cents)</button>
+                        <button type="button" data-cents="9.24" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/25 text-white hover:border-tangerine-400 transition">Compact (9.24 Cents)</button>
+                        <button type="button" data-cents="12.40" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tangerine-400 text-white border border-tangerine-400 transition">Standard (12.40 Cents)</button>
+                        <button type="button" data-cents="17.22" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/25 text-white hover:border-tangerine-400 transition">Premium (17.22 Cents)</button>
+                        <button type="button" data-cents="22.29" class="preset-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-white/25 text-white hover:border-tangerine-400 transition">Grand Corner (22.29 Cents)</button>
                     </div>
-
-                    <div class="mb-8 px-1 sm:px-2">
-                        <div class="flex justify-between items-center text-[11px] sm:text-sm text-white font-medium mb-3">
-                            <span>Min: 9.24 Cents</span>
-                            <span class="text-tangerine-300 font-bold hidden sm:inline">Drag to Adjust Plot Area</span>
-                            <span>Max: 25.00 Cents</span>
-                        </div>
+                    <div class="mb-8 px-1">
+                        <div class="flex justify-between text-xs text-white/75 mb-3"><span>Min: 9.24 Cents</span><span>Max: 25.00 Cents</span></div>
                         <input id="plot-slider" type="range" min="9.24" max="25.00" step="0.01" value="12.40" class="w-full">
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8">
-                        <div class="rounded-2xl bg-emeraldbrand-950/80 border border-white/20 p-5 text-center">
-                            <p class="text-xs uppercase tracking-wider text-white/75">Selected Plot Area</p>
-                            <p id="calc-cents" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">12.40 Cents</p>
-                            <p id="calc-sqft" class="text-xs text-tangerine-300 mt-1">≈ 5,400 Sq.Ft.</p>
-                        </div>
-
-                        <div class="rounded-2xl bg-emeraldbrand-950/80 border border-white/20 p-5 text-center">
-                            <p class="text-xs uppercase tracking-wider text-white/75">Launch Rate</p>
-                            <p class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">₹5.50 Lakhs</p>
-                            <p class="text-xs text-white/75 mt-1">Per Cent (Base Price)</p>
-                        </div>
-
-                        <div class="rounded-2xl bg-tangerine-400/20 border border-tangerine-400 p-5 text-center">
-                            <p class="text-xs uppercase tracking-wider text-tangerine-200">Estimated Base Value</p>
-                            <p id="calc-price" class="font-display text-2xl sm:text-3xl font-bold text-tangerine-300 mt-1">₹68.20 Lakhs</p>
-                            <p class="text-[11px] text-white/80 mt-1">*Excluding registration &amp; statutory charges</p>
-                        </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                        <div class="rounded-2xl bg-forest-950/75 border border-white/10 p-5 text-center"><p class="text-xs uppercase text-white/60">Selected Area</p><p id="calc-cents" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">12.40 Cents</p><p id="calc-sqft" class="text-xs text-tangerine-300 mt-1">≈ 5,400 Sq.Ft.</p></div>
+                        <div class="rounded-2xl bg-forest-950/75 border border-white/10 p-5 text-center"><p class="text-xs uppercase text-white/60">Launch Rate</p><p class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">₹5.50 Lakhs</p><p class="text-xs text-white/60 mt-1">Per Cent</p></div>
+                        <div class="rounded-2xl bg-tangerine-400/15 border border-tangerine-400/60 p-5 text-center"><p class="text-xs uppercase text-tangerine-200">Estimated Value</p><p id="calc-price" class="font-display text-2xl sm:text-3xl font-bold text-tangerine-300 mt-1">₹68.20 Lakhs</p><p class="text-[11px] text-white/70 mt-1">*Excl. registration</p></div>
                     </div>
-
                     <div class="text-center">
-                        <a id="calc-whatsapp-btn" href="https://wa.me/918428200777?text=Hi%2C%20I%20checked%20the%20NYRA%20Plot%20Calculator%20for%20a%2012.40%20Cents%20plot%20(Est.%20%E2%82%B968.20%20Lakhs).%20Please%20share%20available%20plot%20numbers%20and%20layout%20plan." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-tangerine-400 text-white font-bold text-sm sm:text-base shadow-lg hover:bg-tangerine-500 transition">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>Get Available Plot Numbers</span>
+                        <a id="calc-whatsapp-btn" href="https://wa.me/918428200777?text=Hi%2C%20I%20checked%20the%20NYRA%20Plot%20Calculator%20for%20a%2012.40%20Cents%20plot%20(Est.%20%E2%82%B968.20%20Lakhs)." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-tangerine-400 text-white font-bold text-sm sm:text-base shadow-lg hover:bg-tangerine-500 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i><span>Get Available Plot Numbers</span>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. 100+ RESORT AMENITIES -->
-        <section id="amenities" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-                    <span class="text-xs uppercase tracking-[0.28em] text-tangerine-400 font-semibold">The Cynosure Club &amp; Estate</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
-                        100+ Luxury <span class="text-tangerine-gradient">Resort Amenities</span>
-                    </h2>
-                    <p class="text-white/90 text-sm sm:text-base mt-3">
-                        Every day feels like a curated retreat—from cascading waterfalls and floating dining to forest trekking and private wellness decks.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl"><i class="fa-solid fa-building-columns"></i></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-tangerine-300">Signature Hub</span>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Cynosure Clubhouse</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">Floating reception lobby, grand banquet halls, private mini-theatre, indoor gaming arena, seminar rooms, and sunset viewing decks.</p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl"><i class="fa-solid fa-water-ladder"></i></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-tangerine-300">Water &amp; Leisure</span>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Infinity Pool &amp; Waterfalls</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">Edge pool overlooking lush greenery, cascading artificial waterfalls, streams merging into estuaries, koi fish pond, and peaceful fishing spots.</p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl"><i class="fa-solid fa-spa"></i></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-tangerine-300">Mind &amp; Body</span>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Bird Watching &amp; Yoga Deck</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">Elevated bird's-eye viewing kiosks, open-air forest yoga deck, Miyawaki forest trails, jogging &amp; cycling tracks, and tranquil garden hammocks.</p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl"><i class="fa-solid fa-utensils"></i></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-tangerine-300">Fine Dining &amp; Spa</span>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Spa &amp; Floating Restaurant</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">Rejuvenating luxury spa, Buoyancy floating restaurant, Machan tower dining, Hanging Gardens bistro, and candle-light dinner decks.</p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl"><i class="fa-solid fa-person-hiking"></i></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-tangerine-300">Thrill &amp; Adventure</span>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Zip-Line &amp; Climbing Wall</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">Zip-line gliding over natural streams, outdoor rock climbing wall, interactive digital wall, guided forest trekking, and multi-sport courts.</p>
-                    </div>
-
-                    <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-7">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="w-12 h-12 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-xl"><i class="fa-solid fa-fire"></i></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-tangerine-300">Family &amp; Celebrations</span>
-                        </div>
-                        <h3 class="font-display text-lg font-bold text-white mb-2">Pet-Friendly Parks &amp; Campfire</h3>
-                        <p class="text-sm text-white/85 leading-relaxed">Dedicated pet-friendly zones, macaw &amp; love-bird aviaries, open-air amphitheatre, evening campfire arenas, and destination wedding lawns.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- 7. SITE VISIT FORM -->
-        <section id="site-visit" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative">
+        <section id="site-visit" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-forest-900/88 backdrop-blur-sm">
             <div class="max-w-4xl mx-auto">
-                <div class="glass-panel rounded-3xl p-5 sm:p-10 lg:p-12 border border-tangerine-400/50">
+                <div class="reveal glass-card rounded-3xl p-6 sm:p-10 lg:p-12">
                     <div class="text-center max-w-2xl mx-auto mb-8">
                         <span class="text-xs uppercase tracking-[0.28em] text-tangerine-400 font-semibold">Experience Anaikatti Firsthand</span>
-                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
-                            Book Your <span class="text-tangerine-gradient">Free VIP Site Visit</span>
-                        </h2>
-                        <p class="text-white/90 text-sm sm:text-base mt-2">
-                            Schedule a guided site tour from Coimbatore or request the official NYRA master plan &amp; brochure directly via WhatsApp or email.
-                        </p>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Book Your Free VIP Site Visit</h2>
                     </div>
-
                     <form id="visit-form" class="space-y-5" novalidate>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                            <div>
-                                <label for="cust-name" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Full Name *</label>
-                                <input type="text" id="cust-name" required placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl bg-emeraldbrand-950/85 border border-white/25 text-white placeholder-white/50 focus:outline-none focus:border-tangerine-400 transition">
-                            </div>
-                            <div>
-                                <label for="cust-phone" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Mobile / WhatsApp Number *</label>
-                                <input type="tel" id="cust-phone" inputmode="numeric" required placeholder="e.g., 98765 43210" class="w-full px-4 py-3.5 rounded-xl bg-emeraldbrand-950/85 border border-white/25 text-white placeholder-white/50 focus:outline-none focus:border-tangerine-400 transition">
-                            </div>
+                            <div><label for="cust-name" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Full Name *</label><input type="text" id="cust-name" required placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl bg-forest-950/85 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-tangerine-400 transition"></div>
+                            <div><label for="cust-phone" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Mobile / WhatsApp *</label><input type="tel" id="cust-phone" inputmode="numeric" required placeholder="e.g., 98765 43210" class="w-full px-4 py-3.5 rounded-xl bg-forest-950/85 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-tangerine-400 transition"></div>
                         </div>
-
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                            <div>
-                                <label for="cust-plot" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Preferred Plot Size</label>
-                                <select id="cust-plot" class="w-full px-4 py-3.5 rounded-xl bg-emeraldbrand-950/85 border border-white/25 text-white focus:outline-none focus:border-tangerine-400 transition">
-                                    <option value="Standard Plot (12.40 Cents)">Standard Plot (12.40 Cents)</option>
-                                    <option value="Compact Plot (9.24 - 10.94 Cents)">Compact Plot (9.24 – 10.94 Cents)</option>
-                                    <option value="Premium Plot (15 - 19 Cents)">Premium Plot (15 – 19 Cents)</option>
-                                    <option value="Grand Twin / Corner Plot (20+ Cents)">Grand Twin / Corner Plot (20+ Cents)</option>
-                                    <option value="Custom Villa + Plot Package">Custom Villa + Plot Package</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="cust-date" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Preferred Visit Date</label>
-                                <input type="date" id="cust-date" class="w-full px-4 py-3.5 rounded-xl bg-emeraldbrand-950/85 border border-white/25 text-white focus:outline-none focus:border-tangerine-400 transition">
-                            </div>
+                            <div><label for="cust-plot" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Preferred Plot Size</label><select id="cust-plot" class="w-full px-4 py-3.5 rounded-xl bg-forest-950/85 border border-white/15 text-white focus:outline-none focus:border-tangerine-400 transition"><option value="Standard Plot (12.40 Cents)">Standard Plot (12.40 Cents)</option><option value="Compact Plot (9.24 - 10.94 Cents)">Compact Plot (9.24 – 10.94 Cents)</option><option value="Premium Plot (15 - 19 Cents)">Premium Plot (15 – 19 Cents)</option><option value="Grand Twin / Corner Plot (20+ Cents)">Grand Twin / Corner Plot (20+ Cents)</option></select></div>
+                            <div><label for="cust-date" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2">Preferred Visit Date</label><input type="date" id="cust-date" class="w-full px-4 py-3.5 rounded-xl bg-forest-950/85 border border-white/15 text-white focus:outline-none focus:border-tangerine-400 transition"></div>
                         </div>
-
                         <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm font-medium"></div>
-
-                        <div class="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 pt-2">
-                            <button type="submit" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-tangerine-400 text-white font-bold text-sm sm:text-base shadow-xl hover:bg-tangerine-500 transition">
-                                <i class="fa-brands fa-whatsapp text-xl"></i>
-                                <span>Confirm via WhatsApp</span>
-                            </button>
-                            <a href="tel:+918428200777" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white text-emeraldbrand-800 font-bold text-sm sm:text-base hover:bg-tangerine-100 transition">
-                                <i class="fa-solid fa-phone text-tangerine-500"></i>
-                                <span>Call 84282 00777</span>
-                            </a>
-                            <a href="mailto:eliteproperties.266@gmail.com?subject=NYRA%20by%20Dreamsquare%20-%20Brochure%20%26%20Site%20Visit%20Enquiry" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-white/40 text-white font-semibold text-sm sm:text-base hover:bg-emeraldbrand-700 transition">
-                                <i class="fa-solid fa-envelope text-tangerine-300"></i>
-                                <span>Email Us</span>
-                            </a>
+                        <div class="flex flex-col sm:flex-row items-center gap-3.5 pt-2">
+                            <button type="submit" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-tangerine-400 text-white font-bold text-sm sm:text-base shadow-xl hover:bg-tangerine-500 transition"><i class="fa-brands fa-whatsapp text-xl"></i><span>Confirm via WhatsApp</span></button>
+                            <a href="tel:+918428200777" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white text-forest-950 font-bold text-sm sm:text-base hover:bg-tangerine-100 transition"><i class="fa-solid fa-phone text-tangerine-500"></i><span>Call 84282 00777</span></a>
+                            <a href="mailto:eliteproperties.266@gmail.com?subject=NYRA%20by%20Dreamsquare%20-%20Site%20Visit%20Enquiry" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/25 text-white font-semibold text-sm sm:text-base hover:bg-forest-800 transition"><i class="fa-solid fa-envelope text-tangerine-300"></i><span>Email Us</span></a>
                         </div>
                     </form>
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- 8. FOOTER -->
-    <footer class="relative z-10 border-t border-tangerine-400/35 bg-emeraldbrand-950 pt-14 pb-24 sm:pb-14 px-4 sm:px-6 lg:px-8 safe-bottom">
+    <footer class="relative z-10 border-t border-white/10 bg-forest-950 pt-14 pb-24 sm:pb-14 px-4 sm:px-6 lg:px-8 safe-bottom">
         <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
                 <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <svg class="w-10 h-10" viewBox="0 0 140 130" role="img" aria-label="NYRA Monogram">
-                            <path d="M 96 52 C 94 28, 70 18, 48 24 C 24 31, 16 58, 30 76 C 42 91, 66 86, 70 63" fill="none" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
-                            <path d="M 38 87 C 54 103, 84 98, 96 76" fill="none" stroke="#F28C28" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="31" cy="88" r="4.5" fill="#F28C28"/>
-                            <path d="M 70 62 C 60 63, 52 56, 53 47 C 61 46, 68 52, 70 62 Z" fill="#FFFFFF"/>
-                            <path d="M 70 62 C 65 51, 67 41, 74 37 C 79 44, 77 54, 70 62 Z" fill="#F28C28"/>
-                            <path d="M 70 62 C 74 51, 82 45, 90 46 C 89 55, 80 61, 70 62 Z" fill="#FFFFFF"/>
-                            <path d="M 85 102 L 85 73 L 111 100 L 111 16" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <div>
-                            <span class="font-display text-xl font-bold tracking-[0.2em] text-white block leading-none">NYRA</span>
-                            <span class="text-[10px] tracking-[0.25em] text-tangerine-300 uppercase block mt-1">By Dreamsquare</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-white/80 leading-relaxed">
-                        DTCP-Approved Gated Villa Plots &amp; Luxury Resort Community nestled beside Anaikatti Forest, Coimbatore.
-                    </p>
+                    <span class="font-display text-xl font-bold tracking-[0.2em] text-white block">NYRA</span>
+                    <span class="text-[10px] tracking-[0.25em] text-tangerine-300 uppercase block mt-1">By Dreamsquare</span>
+                    <p class="text-sm text-white/70 mt-4 leading-relaxed">DTCP-Approved Gated Villa Plots &amp; Luxury Resort Community nestled beside Anaikatti Forest, Coimbatore.</p>
                 </div>
-
                 <div>
                     <h3 class="font-display text-sm font-bold uppercase tracking-widest text-tangerine-400 mb-4">Corporate Office</h3>
                     <p class="text-sm text-white font-semibold">Dreamsquare Builders and Promoters Pvt. Ltd.</p>
-                    <p class="text-sm text-white/80 mt-1.5 leading-relaxed">
-                        2nd Floor, 12/14, Krishnasamy Road (Brookbond Road),<br>
-                        RS Puram, Coimbatore – 641002
-                    </p>
-                    <p class="text-xs text-tangerine-300 mt-2">
-                        <i class="fa-solid fa-location-dot mr-1.5"></i>Site: Anaikatti Forest Road, Coimbatore
-                    </p>
+                    <p class="text-sm text-white/70 mt-1.5 leading-relaxed">3nd Floor, 12/14, Krishnasamy Road (Brookbond Road), RS Puram, Coimbatore – 641002</p>
+                    <p class="text-xs text-tangerine-300 mt-2"><i class="fa-solid fa-location-dot mr-1.5"></i>Site: Anaikatti Forest Road, Coimbatore</p>
                 </div>
-
                 <div>
                     <h3 class="font-display text-sm font-bold uppercase tracking-widest text-tangerine-400 mb-4">Enquiries &amp; Social</h3>
                     <ul class="space-y-3 text-sm">
-                        <li><a href="tel:+918428200777" class="inline-flex items-center gap-2.5 text-white hover:text-tangerine-300 transition"><i class="fa-solid fa-phone text-tangerine-400"></i><span>+91 84282 00777</span></a></li>
-                        <li><a href="https://wa.me/918428200777" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-white hover:text-tangerine-300 transition"><i class="fa-brands fa-whatsapp text-tangerine-400 text-base"></i><span>WhatsApp: 84282 00777</span></a></li>
-                        <li><a href="mailto:eliteproperties.266@gmail.com" class="inline-flex items-center gap-2.5 text-white hover:text-tangerine-300 transition"><i class="fa-solid fa-envelope text-tangerine-400 text-base"></i><span>eliteproperties.226@gmail.com</span></a></li>
-                        <li><a href="https://instagram.com/eliteproperties.226" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-white hover:text-tangerine-300 transition"><i class="fa-brands fa-instagram text-tangerine-400 text-base"></i><span>@eliteproperties.226</span></a></li>
+                        <li><a href="tel:+918428200777" class="inline-flex items-center gap-2.5 text-white/85 hover:text-tangerine-300 transition"><i class="fa-solid fa-phone text-tangerine-400"></i><span>+91 84282 00777</span></a></li>
+                        <li><a href="https://wa.me/918428200777" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-white/85 hover:text-tangerine-300 transition"><i class="fa-brands fa-whatsapp text-tangerine-400 text-base"></i><span>WhatsApp: 84282 00777</span></a></li>
+                        <li><a href="mailto:eliteproperties.266@gmail.com" class="inline-flex items-center gap-2.5 text-white/85 hover:text-tangerine-300 transition"><i class="fa-solid fa-envelope text-tangerine-400 text-base"></i><span>eliteproperties.266@gmail.com</span></a></li>
+                        <li><a href="https://instagram.com/eliteproperties.226" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-white/85 hover:text-tangerine-300 transition"><i class="fa-brands fa-instagram text-tangerine-400 text-base"></i><span>@eliteproperties.226</span></a></li>
                     </ul>
                 </div>
             </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
                 <p>© 2026 NYRA by Dreamsquare Builders &amp; Promoters Pvt. Ltd. All rights reserved.</p>
                 <div class="flex items-center gap-4">
                     <span>DTCP Approved Layout • Anaikatti, Coimbatore</span>
@@ -766,26 +550,47 @@
         </div>
     </footer>
 
+    <!-- Plot Detail Modal (Click from Layout Map) -->
+    <div id="plot-modal" class="fixed inset-0 z-[105] hidden bg-forest-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 relative">
+            <button id="plot-modal-close" type="button" aria-label="Close Plot Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-tangerine-400 text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+            <p class="text-xs uppercase tracking-widest text-tangerine-300 font-semibold">DTCP Plot Specification</p>
+            <h3 id="modal-plot-title" class="font-display text-2xl font-bold text-white mt-1">Plot 01</h3>
+            <p id="modal-plot-tag" class="text-xs text-white/70 mt-0.5"></p>
+            <div class="mt-5 space-y-2.5 text-sm border-t border-white/15 pt-4">
+                <div class="flex justify-between"><span class="text-white/65">Area (Cents):</span><strong id="modal-plot-cents" class="text-white"></strong></div>
+                <div class="flex justify-between"><span class="text-white/65">Area (Sq.Ft.):</span><strong id="modal-plot-sqft" class="text-white"></strong></div>
+                <div class="flex justify-between"><span class="text-white/65">Area (Sq.M):</span><strong id="modal-plot-sqm" class="text-white"></strong></div>
+                <div class="flex justify-between"><span class="text-white/65">Facing:</span><strong id="modal-plot-facing" class="text-white"></strong></div>
+                <div class="flex justify-between"><span class="text-white/65">Status:</span><strong id="modal-plot-status" class="text-tangerine-300"></strong></div>
+                <div class="flex justify-between"><span class="text-white/65">Est. Base Value:</span><strong id="modal-plot-price" class="text-tangerine-300"></strong></div>
+            </div>
+            <a id="modal-plot-wa" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-tangerine-400 hover:bg-tangerine-500 text-white font-bold text-sm transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire on WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
     <!-- Full-Screen Lightbox Modal -->
-    <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden bg-emeraldbrand-950/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-        <button id="lightbox-close" type="button" aria-label="Close Lightbox" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 rounded-full bg-tangerine-400 text-white hover:bg-tangerine-500 flex items-center justify-center transition shadow-lg"><i class="fa-solid fa-xmark text-xl"></i></button>
-        <button id="lightbox-prev" type="button" aria-label="Previous Image" class="absolute left-2 sm:left-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emeraldbrand-800/90 border border-tangerine-400/60 text-white hover:bg-tangerine-400 flex items-center justify-center transition"><i class="fa-solid fa-chevron-left"></i></button>
+    <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden bg-forest-950/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+        <button id="lightbox-close" type="button" aria-label="Close Lightbox" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-tangerine-400 text-white hover:bg-tangerine-500 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+        <button id="lightbox-prev" type="button" aria-label="Previous Image" class="absolute left-2 sm:left-6 w-11 h-11 rounded-full bg-forest-800/90 border border-white/25 text-white hover:bg-tangerine-400 flex items-center justify-center transition"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="max-w-5xl w-full text-center px-10 sm:px-14">
-            <img id="lightbox-img" src="" alt="" class="max-h-[72vh] sm:max-h-[78vh] mx-auto rounded-2xl border-2 border-tangerine-400/60 shadow-2xl object-contain">
+            <img id="lightbox-img" src="" alt="" class="max-h-[72vh] sm:max-h-[78vh] mx-auto rounded-2xl border border-white/25 shadow-2xl object-contain">
             <p id="lightbox-caption" class="mt-4 font-display text-sm sm:text-lg text-white tracking-wide"></p>
             <p id="lightbox-counter" class="text-xs text-tangerine-300 mt-1"></p>
         </div>
-        <button id="lightbox-next" type="button" aria-label="Next Image" class="absolute right-2 sm:right-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emeraldbrand-800/90 border border-tangerine-400/60 text-white hover:bg-tangerine-400 flex items-center justify-center transition"><i class="fa-solid fa-chevron-right"></i></button>
+        <button id="lightbox-next" type="button" aria-label="Next Image" class="absolute right-2 sm:right-6 w-11 h-11 rounded-full bg-forest-800/90 border border-white/25 text-white hover:bg-tangerine-400 flex items-center justify-center transition"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
 
     <!-- Sticky Floating Call & WhatsApp Buttons -->
-    <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2.5 sm:gap-3">
-        <a href="tel:+918428200777" aria-label="Call 84282 00777" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-tangerine-400 text-white shadow-xl shadow-black/40 flex items-center justify-center hover:bg-tangerine-500 active:scale-95 transition"><i class="fa-solid fa-phone text-lg sm:text-xl"></i></a>
-        <a href="https://wa.me/918428200777?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20NYRA%20by%20Dreamsquare%20plots%20in%20Anaikatti%2C%20Coimbatore." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-emeraldbrand-800 border-2 border-tangerine-400 shadow-xl shadow-black/40 flex items-center justify-center hover:bg-tangerine-100 active:scale-95 transition"><i class="fa-brands fa-whatsapp text-2xl sm:text-3xl text-emeraldbrand-700"></i></a>
+    <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2.5">
+        <a href="tel:+918428200777" aria-label="Call 84282 00777" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-tangerine-400 text-white shadow-xl flex items-center justify-center hover:bg-tangerine-500 transition"><i class="fa-solid fa-phone text-lg sm:text-xl"></i></a>
+        <a href="https://wa.me/918428200777?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20NYRA%20by%20Dreamsquare%20plots%20in%20Anaikatti%2C%20Coimbatore." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-forest-900 border-2 border-tangerine-400 shadow-xl flex items-center justify-center hover:bg-tangerine-100 transition"><i class="fa-brands fa-whatsapp text-2xl sm:text-3xl text-forest-700"></i></a>
     </div>
 
     <script>
-        // 0. FIREBASE CONFIG (Connected to nyra-dreamsquare)
+        // 0. FIREBASE CONFIG
         const firebaseConfig = {
             apiKey: "AIzaSyAHDf0c5hbar0xVz_1p6ClMosyQx3ZRTjA",
             authDomain: "nyra-dreamsquare.firebaseapp.com",
@@ -796,16 +601,99 @@
             measurementId: "G-LDTN25VFEV"
         };
 
-        let db = null;
         let PLOTS_COLLECTION = null;
-
         if (typeof firebase !== 'undefined') {
             firebase.initializeApp(firebaseConfig);
-            db = firebase.firestore();
-            PLOTS_COLLECTION = db.collection('nyra_plots');
+            PLOTS_COLLECTION = firebase.firestore().collection('nyra_plots');
         }
 
-        // 1. 10 Gallery Images
+        // 1. 3D Parallax Scene Using Your Image (image_2.jpeg)
+        window.addEventListener('load', function initImage3DBackground() {
+            const canvas = document.getElementById('bg-3d-image-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+            } catch (e) { return; }
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.z = 7.5;
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+            const loader = new THREE.TextureLoader();
+            let imagePlane = null;
+
+            loader.load('image_2.jpeg', (texture) => {
+                texture.minFilter = THREE.LinearFilter;
+                const planeGeo = new THREE.PlaneGeometry(18, 11, 28, 20);
+                const pos = planeGeo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    const x = pos.getX(i);
+                    const y = pos.getY(i);
+                    pos.setZ(i, -Math.pow(x * 0.12, 2) - Math.pow(y * 0.08, 2) * 0.4);
+                }
+                planeGeo.computeVertexNormals();
+
+                const mat = new THREE.MeshBasicMaterial({
+                    map: texture,
+                    transparent: true,
+                    opacity: 0.46
+                });
+                imagePlane = new THREE.Mesh(planeGeo, mat);
+                imagePlane.position.set(0, 0.3, -2.5);
+                scene.add(imagePlane);
+            });
+
+            // Subtle golden forest fireflies
+            const count = window.innerWidth < 768 ? 70 : 140;
+            const pGeo = new THREE.BufferGeometry();
+            const pPos = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) {
+                pPos[i * 3] = (Math.random() - 0.5) * 16;
+                pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+                pPos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+            }
+            pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+            const sparks = new THREE.Points(
+                pGeo,
+                new THREE.PointsMaterial({ color: 0xF9B873, size: 0.09, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+            );
+            scene.add(sparks);
+
+            let targetX = 0, targetY = 0;
+            document.addEventListener('mousemove', (e) => {
+                targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+                targetY = (e.clientY / window.innerHeight - 0.5) * 0.9;
+            });
+
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+                if (imagePlane) {
+                    imagePlane.rotation.y += (targetX * 0.06 - imagePlane.rotation.y) * 0.04;
+                    imagePlane.rotation.x += (-targetY * 0.04 - imagePlane.rotation.x) * 0.04;
+                }
+                sparks.rotation.y = t * 0.025;
+                sparks.position.y = Math.sin(t * 0.5) * 0.15;
+                camera.position.x += (targetX * 0.55 - camera.position.x) * 0.04;
+                camera.position.y += (-targetY * 0.35 - camera.position.y) * 0.04;
+                camera.lookAt(0, 0, -1);
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        });
+
+        // 2. Gallery
         const galleryImages = [
             { src: 'image_1.png', title: 'Grand Entrance Archway' },
             { src: 'image_2.jpeg', title: 'Anaikatti Forest View' },
@@ -818,352 +706,303 @@
             { src: 'image_9.png', title: 'Fish Pond' },
             { src: 'image_10.png', title: 'Tower Restaurant' }
         ];
-
         let currentLightboxIndex = 0;
 
         function renderGalleries() {
             const marqueeTrack = document.getElementById('intro-marquee-track');
             const galleryGrid = document.getElementById('gallery-grid');
-
             if (marqueeTrack) {
                 const loopItems = [...galleryImages, ...galleryImages];
                 marqueeTrack.innerHTML = loopItems.map((img, i) => {
                     const realIdx = i % galleryImages.length;
-                    return `
-                        <button type="button" onclick="openLightbox(${realIdx})" class="group relative shrink-0 w-36 sm:w-52 lg:w-56 h-24 sm:h-32 lg:h-36 rounded-xl sm:rounded-2xl overflow-hidden border border-tangerine-400/45 hover:border-white transition">
-                            <img src="${img.src}" alt="${img.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-emeraldbrand-950/85 via-transparent to-transparent flex items-end p-2">
-                                <span class="text-[10px] sm:text-xs font-medium text-white truncate">${img.title}</span>
-                            </div>
-                        </button>
-                    `;
+                    return `<button type="button" onclick="openLightbox(${realIdx})" class="group relative shrink-0 w-36 sm:w-48 h-24 sm:h-28 rounded-xl overflow-hidden border border-white/15 hover:border-tangerine-400 transition"><img src="${img.src}" alt="${img.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent flex items-end p-2"><span class="text-[10px] sm:text-xs font-medium text-white truncate">${img.title}</span></div></button>`;
                 }).join('');
             }
-
             if (galleryGrid) {
-                galleryGrid.innerHTML = galleryImages.map((img, idx) => `
-                    <button type="button" onclick="openLightbox(${idx})" class="group glass-panel rounded-2xl overflow-hidden text-left transition hover:border-tangerine-400 active:scale-[0.98]">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-emeraldbrand-950">
-                            <img src="${img.src}" alt="${img.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-emeraldbrand-950/0 group-hover:bg-emeraldbrand-950/35 transition flex items-center justify-center">
-                                <span class="w-9 h-9 rounded-full bg-tangerine-400 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-magnifying-glass-plus text-sm"></i></span>
-                            </div>
-                        </div>
-                        <div class="p-2.5 sm:p-3.5">
-                            <p class="text-[10px] sm:text-[11px] text-tangerine-300 uppercase tracking-wider">View ${String(idx + 1).padStart(2, '0')}</p>
-                            <p class="text-xs sm:text-sm font-semibold text-white mt-0.5 truncate">${img.title}</p>
-                        </div>
-                    </button>
-                `).join('');
+                galleryGrid.innerHTML = galleryImages.map((img, idx) => `<button type="button" onclick="openLightbox(${idx})" class="group glass-card rounded-2xl overflow-hidden text-left transition hover:border-tangerine-400"><div class="relative aspect-[4/3] overflow-hidden bg-forest-950"><img src="${img.src}" alt="${img.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"></div><div class="p-3"><p class="text-[10px] text-tangerine-300 uppercase tracking-wider">View ${String(idx + 1).padStart(2, '0')}</p><p class="text-xs sm:text-sm font-semibold text-white mt-0.5 truncate">${img.title}</p></div></button>`).join('');
             }
         }
-
-        function openLightbox(index) {
-            currentLightboxIndex = index;
-            updateLightbox();
-            document.getElementById('lightbox-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeLightbox() {
-            document.getElementById('lightbox-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
+        function openLightbox(i) { currentLightboxIndex = i; updateLightbox(); document.getElementById('lightbox-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); document.body.style.overflow = ''; }
         function updateLightbox() {
             const img = galleryImages[currentLightboxIndex];
             document.getElementById('lightbox-img').src = img.src;
-            document.getElementById('lightbox-img').alt = img.title;
             document.getElementById('lightbox-caption').textContent = img.title;
             document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${galleryImages.length}`;
         }
-
         document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
         document.getElementById('lightbox-prev').addEventListener('click', () => { currentLightboxIndex = (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length; updateLightbox(); });
         document.getElementById('lightbox-next').addEventListener('click', () => { currentLightboxIndex = (currentLightboxIndex + 1) % galleryImages.length; updateLightbox(); });
         document.getElementById('lightbox-modal').addEventListener('click', (e) => { if (e.target.id === 'lightbox-modal') closeLightbox(); });
-        document.addEventListener('keydown', (e) => {
-            if (document.getElementById('lightbox-modal').classList.contains('hidden')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') { currentLightboxIndex = (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length; updateLightbox(); }
-            if (e.key === 'ArrowRight') { currentLightboxIndex = (currentLightboxIndex + 1) % galleryImages.length; updateLightbox(); }
-        });
         renderGalleries();
 
-        // 2. Background Video Autoplay
-        const bgVideo = document.getElementById('bg-video');
-        if (bgVideo) {
-            bgVideo.play().catch(() => {
-                document.addEventListener('touchstart', () => bgVideo.play(), { once: true });
-                document.addEventListener('click', () => bgVideo.play(), { once: true });
+        // 3. Exact 73 Plots From NYRA Plot Layout_2.pdf
+        function buildDefault73Plots() {
+            const facings = ['East', 'North', 'North-East', 'West'];
+            const exactPlots = [
+                { no: 1, sqm: 902.51, sqft: 9711.00, cents: 22.29 },
+                { no: 2, sqm: 560.84, sqft: 6034.64, cents: 13.85 },
+                { no: 3, sqm: 761.54, sqft: 8194.22, cents: 18.81 },
+                { no: 4, sqm: 761.45, sqft: 8193.23, cents: 18.81 },
+                { no: 5, sqm: 763.71, sqft: 8217.56, cents: 18.86 },
+                { no: 6, sqm: 420.83, sqft: 4528.17, cents: 10.40 },
+                { no: 7, sqm: 732.75, sqft: 7884.36, cents: 18.10 },
+                { no: 8, sqm: 848.57, sqft: 9130.63, cents: 20.96 },
+                { no: 9, sqm: 505.00, sqft: 5433.85, cents: 12.47 },
+                { no: 10, sqm: 500.77, sqft: 5388.24, cents: 12.37 },
+                { no: 11, sqm: 499.32, sqft: 5372.72, cents: 12.33 },
+                { no: 12, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 13, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 14, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 15, sqm: 442.80, sqft: 4764.52, cents: 10.94 },
+                { no: 16, sqm: 589.24, sqft: 6340.26, cents: 14.56 },
+                { no: 17, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 18, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 19, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 20, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 21, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 22, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 23, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 24, sqm: 594.52, sqft: 6397.07, cents: 14.69 },
+                { no: 25, sqm: 794.62, sqft: 8550.16, cents: 19.63 },
+                { no: 26, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 27, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 28, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 29, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 30, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 31, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 32, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 33, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 34, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 35, sqm: 795.20, sqft: 8556.35, cents: 19.64 },
+                { no: 36, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 37, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 38, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 39, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 40, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 41, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 42, sqm: 782.68, sqft: 8421.59, cents: 19.33 },
+                { no: 43, sqm: 374.11, sqft: 4025.44, cents: 9.24 },
+                { no: 44, sqm: 393.12, sqft: 4230.00, cents: 9.71 },
+                { no: 45, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 46, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 47, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 48, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 49, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 50, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 51, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 52, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 53, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 54, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 55, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 56, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 57, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 58, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
+                { no: 59, sqm: 393.12, sqft: 4230.00, cents: 9.71 },
+                { no: 60, sqm: 435.21, sqft: 4682.87, cents: 10.75 },
+                { no: 61, sqm: 441.53, sqft: 4750.89, cents: 10.91 },
+                { no: 62, sqm: 625.45, sqft: 6729.89, cents: 15.45 },
+                { no: 63, sqm: 604.05, sqft: 6499.53, cents: 14.92 },
+                { no: 64, sqm: 709.09, sqft: 7629.83, cents: 17.52 },
+                { no: 65, sqm: 812.73, sqft: 8745.00, cents: 20.08 },
+                { no: 66, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 67, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 68, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 69, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
+                { no: 70, sqm: 708.64, sqft: 7625.00, cents: 17.50 },
+                { no: 71, sqm: 609.33, sqft: 6556.41, cents: 15.05 },
+                { no: 72, sqm: 580.97, sqft: 6251.23, cents: 14.35 },
+                { no: 73, sqm: 650.09, sqft: 6995.00, cents: 16.06 }
+            ];
+
+            return exactPlots.map((p) => {
+                const num = String(p.no).padStart(2, '0');
+                let tag = 'Standard Villa Plot';
+                if (p.cents >= 20) tag = 'Grand Twin / Corner Plot';
+                else if (p.cents >= 16) tag = 'Premium Forest View';
+                else if (p.cents >= 13) tag = 'Spacious Villa Plot';
+                else if (p.cents < 11) tag = 'Compact Retreat Plot';
+                return { id: `plot_${num}`, orderIndex: p.no, plotNo: `Plot ${num}`, sqm: p.sqm, sqft: p.sqft, cents: p.cents, facing: facings[(p.no - 1) % facings.length], rate: 5.50, tag, status: 'Available' };
             });
         }
 
-        // 3. All 73 Plots (Real-Time Firebase + Fallback)
-        let allPlotsLive = [];
+        let allPlotsLive = buildDefault73Plots();
         let activeFilter = 'All';
 
-        function buildDefault73Plots() {
-            const facings = ['East', 'North', 'North-East', 'West'];
-            const list = [];
-            for (let i = 1; i <= 73; i++) {
-                const num = String(i).padStart(2, '0');
-                let cents = 12.40, tag = 'Standard Villa Plot';
-                if (i % 12 === 0) { cents = 22.29; tag = 'Grand Twin / Corner Plot'; }
-                else if (i % 9 === 0) { cents = 17.22; tag = 'Premium Forest View'; }
-                else if (i % 7 === 0) { cents = 9.24; tag = 'Compact Retreat Plot'; }
-                list.push({ id: `plot_${num}`, orderIndex: i, plotNo: `Plot ${num}`, cents, facing: facings[(i - 1) % facings.length], rate: 5.50, tag, status: 'Available' });
-            }
-            return list;
+        function formatPrice(cents, rate = 5.5) {
+            const lakhs = cents * rate;
+            return lakhs >= 100 ? `₹${(lakhs / 100).toFixed(2)} Cr` : `₹${lakhs.toFixed(2)} Lakhs`;
+        }
+
+        function openPlotModal(plot) {
+            const price = formatPrice(plot.cents, plot.rate || 5.5);
+            document.getElementById('modal-plot-title').textContent = plot.plotNo;
+            document.getElementById('modal-plot-tag').textContent = plot.tag;
+            document.getElementById('modal-plot-cents').textContent = `${Number(plot.cents).toFixed(2)} Cents`;
+            document.getElementById('modal-plot-sqft').textContent = `${Number(plot.sqft || plot.cents * 435.6).toLocaleString('en-IN')} Sq.Ft.`;
+            document.getElementById('modal-plot-sqm').textContent = `${Number(plot.sqm || (plot.cents * 40.4686)).toFixed(2)} Sq.M`;
+            document.getElementById('modal-plot-facing').textContent = plot.facing;
+            document.getElementById('modal-plot-status').textContent = plot.status;
+            document.getElementById('modal-plot-price').textContent = price;
+            const msg = encodeURIComponent(`Hi, I want details & booking for ${plot.plotNo} (${plot.cents} Cents, ${price}) at NYRA Anaikatti.`);
+            document.getElementById('modal-plot-wa').href = `https://wa.me/918428200777?text=${msg}`;
+            document.getElementById('plot-modal').classList.remove('hidden');
+        }
+        document.getElementById('plot-modal-close').addEventListener('click', () => document.getElementById('plot-modal').classList.add('hidden'));
+        document.getElementById('plot-modal').addEventListener('click', (e) => { if (e.target.id === 'plot-modal') e.target.classList.add('hidden'); });
+
+        function renderLayoutMap() {
+            const mapGrid = document.getElementById('layout-map-grid');
+            if (!mapGrid) return;
+            mapGrid.innerHTML = '';
+            allPlotsLive.forEach((plot) => {
+                const cls = plot.status === 'Reserved' ? 'plot-tile-reserved' : (plot.status === 'Sold' ? 'plot-tile-sold' : 'plot-tile-available');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `rounded-xl border p-2 text-left transition hover:scale-[1.03] hover:border-tangerine-300 ${cls}`;
+                btn.innerHTML = `<div class="text-[11px] font-bold text-white leading-tight">${plot.plotNo.replace('Plot ', '#')}</div><div class="text-[10px] text-white/80 mt-0.5">${Number(plot.cents).toFixed(2)} C</div>`;
+                btn.addEventListener('click', () => openPlotModal(plot));
+                mapGrid.appendChild(btn);
+            });
         }
 
         function loadLivePlots() {
-            const plots = allPlotsLive;
             const searchQuery = (document.getElementById('user-plot-search').value || '').toLowerCase().trim();
+            document.getElementById('count-total').textContent = allPlotsLive.length;
+            document.getElementById('count-available').textContent = allPlotsLive.filter(p => p.status === 'Available').length;
+            document.getElementById('count-reserved').textContent = allPlotsLive.filter(p => p.status === 'Reserved').length;
+            document.getElementById('count-sold').textContent = allPlotsLive.filter(p => p.status === 'Sold').length;
 
-            document.getElementById('count-total').textContent = plots.length;
-            document.getElementById('count-available').textContent = plots.filter(p => p.status === 'Available').length;
-            document.getElementById('count-reserved').textContent = plots.filter(p => p.status === 'Reserved').length;
-            document.getElementById('count-sold').textContent = plots.filter(p => p.status === 'Sold').length;
+            renderLayoutMap();
 
             const grid = document.getElementById('live-plots-grid');
             grid.innerHTML = '';
 
-            if (plots.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-10 glass-panel rounded-3xl text-white">Loading live plot availability...</div>`;
-                return;
-            }
-
-            const filtered = plots.filter(p => {
+            const filtered = allPlotsLive.filter(p => {
                 const matchesStatus = activeFilter === 'All' || p.status === activeFilter;
-                const matchesSearch = !searchQuery ||
-                    p.plotNo.toLowerCase().includes(searchQuery) ||
-                    p.facing.toLowerCase().includes(searchQuery) ||
-                    p.tag.toLowerCase().includes(searchQuery);
+                const matchesSearch = !searchQuery || p.plotNo.toLowerCase().includes(searchQuery) || p.facing.toLowerCase().includes(searchQuery) || p.tag.toLowerCase().includes(searchQuery);
                 return matchesStatus && matchesSearch;
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-10 glass-panel rounded-3xl text-white">No plots matched your filter or search.</div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-10 glass-card rounded-3xl text-white/75">No plots matched your filter or search.</div>`;
                 return;
             }
 
             filtered.forEach(plot => {
-                const sqft = Math.round(plot.cents * 435.6).toLocaleString('en-IN');
-                const totalLakhs = (plot.cents * plot.rate).toFixed(2);
-                const priceDisplay = parseFloat(totalLakhs) >= 100 ? `₹${(parseFloat(totalLakhs) / 100).toFixed(2)} Cr` : `₹${totalLakhs} Lakhs`;
+                const sqft = Number(plot.sqft || Math.round(plot.cents * 435.6)).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+                const priceDisplay = formatPrice(plot.cents, plot.rate || 5.5);
                 const badgeStyle = {
-                    'Available': 'bg-white text-emeraldbrand-800 border-white',
-                    'Reserved': 'bg-tangerine-400 text-white border-tangerine-300',
-                    'Sold': 'bg-rose-600/80 text-white border-rose-400'
-                }[plot.status] || 'bg-white text-emeraldbrand-800 border-white';
-
-                const waMsg = encodeURIComponent(`Hi, I am interested in ${plot.plotNo} (${plot.cents.toFixed(2)} Cents, ${plot.facing} facing - ${priceDisplay}) at NYRA by Dreamsquare, Anaikatti. Is it available for booking?`);
+                    'Available': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+                    'Reserved': 'bg-tangerine-400/20 text-tangerine-300 border-tangerine-400/50',
+                    'Sold': 'bg-rose-500/20 text-rose-300 border-rose-400/40'
+                }[plot.status] || 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
+                const waMsg = encodeURIComponent(`Hi, I am interested in ${plot.plotNo} (${plot.cents.toFixed(2)} Cents, ${plot.facing} facing - ${priceDisplay}) at NYRA by Dreamsquare, Anaikatti.`);
 
                 const card = document.createElement('div');
-                card.className = 'glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition hover:border-tangerine-400';
+                card.className = 'glass-card rounded-3xl p-5 flex flex-col justify-between transition hover:border-tangerine-400/60';
                 card.innerHTML = `
                     <div>
-                        <div class="flex items-center justify-between mb-2.5">
+                        <div class="flex items-center justify-between mb-2">
                             <span class="font-display text-lg font-bold text-white">${plot.plotNo}</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">${plot.status}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}">${plot.status}</span>
                         </div>
                         <p class="text-xs text-tangerine-300 mb-3.5">${plot.tag}</p>
-                        <div class="space-y-1.5 text-sm border-t border-white/15 pt-3">
-                            <div class="flex justify-between"><span class="text-white/75">Area:</span><span class="font-semibold text-white">${plot.cents.toFixed(2)} C (${sqft} Sq.Ft.)</span></div>
-                            <div class="flex justify-between"><span class="text-white/75">Facing:</span><span class="font-medium text-white">${plot.facing}</span></div>
-                            <div class="flex justify-between"><span class="text-white/75">Est. Price:</span><span class="font-bold text-tangerine-300">${priceDisplay}</span></div>
+                        <div class="space-y-1.5 text-sm border-t border-white/10 pt-3">
+                            <div class="flex justify-between"><span class="text-white/60">Area:</span><span class="font-semibold text-white">${plot.cents.toFixed(2)} C (${sqft} Sq.Ft.)</span></div>
+                            <div class="flex justify-between"><span class="text-white/60">Facing:</span><span class="font-medium text-white">${plot.facing}</span></div>
+                            <div class="flex justify-between"><span class="text-white/60">Est. Price:</span><span class="font-bold text-tangerine-300">${priceDisplay}</span></div>
                         </div>
                     </div>
                     <div class="mt-4 pt-2">
                         ${plot.status === 'Available'
-                            ? `<a href="https://wa.me/918428200777?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-tangerine-400 text-white font-bold text-xs hover:bg-tangerine-500 transition"><i class="fa-brands fa-whatsapp text-sm"></i> Enquire This Plot</a>`
-                            : `<button disabled class="w-full py-2.5 rounded-full bg-emeraldbrand-950/80 border border-white/20 text-white/50 font-semibold text-xs cursor-not-allowed">${plot.status}</button>`
-                        }
-                    </div>
-                `;
+                            ? `<a href="https://wa.me/918428200777?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-tangerine-400 text-white font-bold text-xs hover:bg-tangerine-500 transition"><i class="fa-brands fa-whatsapp text-sm"></i> Enquire This Plot</a>`
+                            : `<button disabled class="w-full py-2.5 rounded-xl bg-forest-950/80 border border-white/10 text-white/40 font-semibold text-xs cursor-not-allowed">${plot.status}</button>`}
+                    </div>`;
                 grid.appendChild(card);
             });
         }
 
         if (PLOTS_COLLECTION) {
-            PLOTS_COLLECTION.orderBy('orderIndex').onSnapshot((snapshot) => {
-                if (snapshot.empty) {
-                    allPlotsLive = buildDefault73Plots();
-                } else {
-                    allPlotsLive = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            PLOTS_COLLECTION.orderBy('orderIndex').onSnapshot((snap) => {
+                if (!snap.empty) {
+                    const defaults = buildDefault73Plots();
+                    allPlotsLive = snap.docs.map(doc => {
+                        const d = doc.data();
+                        const match = defaults.find(x => x.orderIndex === d.orderIndex);
+                        return { id: doc.id, ...match, ...d };
+                    });
                 }
                 loadLivePlots();
-            }, (err) => {
-                console.error('Firebase sync error:', err);
-                allPlotsLive = buildDefault73Plots();
-                loadLivePlots();
-            });
+            }, () => loadLivePlots());
         } else {
-            allPlotsLive = buildDefault73Plots();
             loadLivePlots();
         }
 
         document.querySelectorAll('.plot-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 activeFilter = btn.getAttribute('data-filter');
-                document.querySelectorAll('.plot-filter-btn').forEach(b => {
-                    b.classList.remove('bg-tangerine-400', 'font-semibold');
-                    b.classList.add('glass-panel');
-                });
-                btn.classList.add('bg-tangerine-400', 'font-semibold');
-                btn.classList.remove('glass-panel');
+                document.querySelectorAll('.plot-filter-btn').forEach(b => { b.classList.remove('bg-tangerine-400', 'font-semibold'); b.classList.add('glass-card'); });
+                btn.classList.add('bg-tangerine-400', 'font-semibold'); btn.classList.remove('glass-card');
                 loadLivePlots();
             });
         });
-
         document.getElementById('user-plot-search').addEventListener('input', loadLivePlots);
 
-        // 4. Mobile Menu Toggle
+        // 4. Mobile Menu
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-        // 5. Plot Calculator
+        // 5. Calculator
         const slider = document.getElementById('plot-slider');
-        const calcCentsEl = document.getElementById('calc-cents');
-        const calcSqftEl = document.getElementById('calc-sqft');
-        const calcPriceEl = document.getElementById('calc-price');
-        const calcWhatsappBtn = document.getElementById('calc-whatsapp-btn');
         const presetBtns = document.querySelectorAll('.preset-btn');
-
         function updatePlotCalculator(centsValue) {
             const cents = parseFloat(centsValue);
             const sqft = Math.round(cents * 435.6);
             const totalLakhs = (cents * 5.5).toFixed(2);
-            calcCentsEl.textContent = `${cents.toFixed(2)} Cents`;
-            calcSqftEl.textContent = `≈ ${sqft.toLocaleString('en-IN')} Sq.Ft.`;
-            calcPriceEl.textContent = parseFloat(totalLakhs) >= 100 ? `₹${(parseFloat(totalLakhs) / 100).toFixed(2)} Crores` : `₹${totalLakhs} Lakhs`;
+            const priceText = parseFloat(totalLakhs) >= 100 ? `₹${(parseFloat(totalLakhs) / 100).toFixed(2)} Crores` : `₹${totalLakhs} Lakhs`;
+            document.getElementById('calc-cents').textContent = `${cents.toFixed(2)} Cents`;
+            document.getElementById('calc-sqft').textContent = `≈ ${sqft.toLocaleString('en-IN')} Sq.Ft.`;
+            document.getElementById('calc-price').textContent = priceText;
             presetBtns.forEach(btn => {
-                const isActive = Math.abs(parseFloat(btn.getAttribute('data-cents')) - cents) < 0.02;
-                btn.classList.toggle('bg-tangerine-400', isActive);
-                btn.classList.toggle('border-tangerine-400', isActive);
-                btn.classList.toggle('font-semibold', isActive);
+                const active = Math.abs(parseFloat(btn.getAttribute('data-cents')) - cents) < 0.02;
+                btn.classList.toggle('bg-tangerine-400', active); btn.classList.toggle('border-tangerine-400', active); btn.classList.toggle('font-semibold', active);
             });
-            const msg = encodeURIComponent(`Hi, I checked the NYRA Plot Calculator for a ${cents.toFixed(2)} Cents plot (Est. ${calcPriceEl.textContent}). Please share available plot numbers and layout plan.`);
-            calcWhatsappBtn.href = `https://wa.me/8428200777?text=${msg}`;
+            document.getElementById('calc-whatsapp-btn').href = `https://wa.me/918428200777?text=${encodeURIComponent(`Hi, NYRA Calculator: ${cents.toFixed(2)} Cents (Est. ${priceText}).`)}`;
         }
         slider.addEventListener('input', (e) => updatePlotCalculator(e.target.value));
         presetBtns.forEach(btn => btn.addEventListener('click', () => { slider.value = btn.getAttribute('data-cents'); updatePlotCalculator(slider.value); }));
 
         // 6. Site Visit Form
         const dateInput = document.getElementById('cust-date');
-        if (dateInput) {
-            const today = new Date().toISOString().split('T')[0];
-            dateInput.setAttribute('min', today);
-            dateInput.value = today;
-        }
+        if (dateInput) { const today = new Date().toISOString().split('T')[0]; dateInput.setAttribute('min', today); dateInput.value = today; }
         document.getElementById('visit-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('cust-name').value.trim();
             const phone = document.getElementById('cust-phone').value.trim();
             const plotSize = document.getElementById('cust-plot').value;
             const visitDate = document.getElementById('cust-date').value || 'Flexible';
-            const feedbackBox = document.getElementById('form-feedback');
-
+            const fb = document.getElementById('form-feedback');
             if (!name || phone.replace(/\D/g, '').length < 10) {
-                feedbackBox.textContent = 'Please enter your full name and a valid 10-digit mobile number.';
-                feedbackBox.className = 'rounded-2xl p-4 text-sm font-medium bg-rose-900/90 border border-rose-400 text-white block';
+                fb.textContent = 'Please enter your full name and a valid 10-digit mobile number.';
+                fb.className = 'rounded-2xl p-4 text-sm font-medium bg-rose-900/90 border border-rose-400 text-white block';
                 return;
             }
-            feedbackBox.innerHTML = `<i class="fa-solid fa-circle-check text-tangerine-300 mr-2"></i>Thank you, <strong>${name}</strong>! Opening WhatsApp to confirm your VIP site visit.`;
-            feedbackBox.className = 'rounded-2xl p-4 text-sm font-medium bg-emeraldbrand-950/90 border border-tangerine-400 text-white block';
-            const whatsappText = encodeURIComponent(`*NYRA by Dreamsquare — Site Visit Request*\n• Name: ${name}\n• Mobile: ${phone}\n• Preferred Plot: ${plotSize}\n• Preferred Date: ${visitDate}`);
-            setTimeout(() => window.open(`https://wa.me/918428200777?text=${whatsappText}`, '_blank', 'noopener,noreferrer'), 600);
+            fb.innerHTML = `<i class="fa-solid fa-circle-check text-tangerine-300 mr-2"></i>Thank you, <strong>${name}</strong>! Opening WhatsApp...`;
+            fb.className = 'rounded-2xl p-4 text-sm font-medium bg-forest-950/90 border border-tangerine-400 text-white block';
+            const text = encodeURIComponent(`*NYRA Site Visit*\n• Name: ${name}\n• Mobile: ${phone}\n• Plot: ${plotSize}\n• Date: ${visitDate}`);
+            setTimeout(() => window.open(`https://wa.me/918428200777?text=${text}`, '_blank', 'noopener,noreferrer'), 500);
         });
 
-        // 7. Cross-Browser Cinematic 3D Animation (Three.js)
-        window.addEventListener('load', function initCinematic3D() {
-            const canvas = document.getElementById('bg-3d-canvas');
-            if (!canvas || typeof THREE === 'undefined') return;
-            let renderer;
-            try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' }); } catch (e) { return; }
-
-            const isMobile = window.innerWidth < 768;
-            const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = isMobile ? 36 : 30;
-            camera.position.y = 4;
-
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-
-            const particleCount = isMobile ? 180 : (isTablet ? 300 : 450);
-            const geometry = new THREE.BufferGeometry();
-            const positions = new Float32Array(particleCount * 3);
-            const colors = new Float32Array(particleCount * 3);
-            const colorTangerine = new THREE.Color('#F28C28'), colorGold = new THREE.Color('#FCD5AC'), colorEmerald = new THREE.Color('#24ad84');
-
-            for (let i = 0; i < particleCount; i++) {
-                positions[i * 3] = (Math.random() - 0.5) * (isMobile ? 65 : 90);
-                positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
-                positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
-                const mixed = i % 3 === 0 ? colorTangerine : (i % 3 === 1 ? colorGold : colorEmerald);
-                colors[i * 3] = mixed.r; colors[i * 3 + 1] = mixed.g; colors[i * 3 + 2] = mixed.b;
-            }
-            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-            const particles = new THREE.Points(geometry, new THREE.PointsMaterial({ size: isMobile ? 0.45 : 0.35, vertexColors: true, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }));
-            scene.add(particles);
-
-            const segments = isMobile ? 16 : 30;
-            const planeGeo = new THREE.PlaneGeometry(120, 80, segments, Math.round(segments * 0.75));
-            const posAttr = planeGeo.attributes.position;
-            for (let i = 0; i < posAttr.count; i++) posAttr.setZ(i, Math.sin(posAttr.getX(i) * 0.08) * Math.cos(posAttr.getY(i) * 0.08) * 3.5);
-            planeGeo.computeVertexNormals();
-            const terrain = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ color: 0xF28C28, wireframe: true, transparent: true, opacity: 0.08 }));
-            terrain.rotation.x = -Math.PI / 2.2; terrain.position.y = -12; terrain.position.z = -15;
-            scene.add(terrain);
-
-            let targetX = 0, targetY = 0;
-            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-                document.addEventListener('mousemove', (e) => { targetX = (e.clientX / window.innerWidth - 0.5) * 2; targetY = (e.clientY / window.innerHeight - 0.5) * 2; });
-            }
-            const clock = new THREE.Clock();
-            function animate() {
-                requestAnimationFrame(animate);
-                const elapsed = clock.getElapsedTime();
-                particles.rotation.y = elapsed * 0.03;
-                particles.rotation.x = Math.sin(elapsed * 0.05) * 0.08;
-                terrain.position.y = -12 + Math.sin(elapsed * 0.3) * 0.4;
-                camera.position.x += (targetX * 3.5 - camera.position.x) * 0.04;
-                camera.position.y += (-targetY * 2.0 + 4 - camera.position.y) * 0.04;
-                camera.lookAt(0, 0, -5);
-                renderer.render(scene, camera);
-            }
-            animate();
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
-            });
-        });
-
-        // 8. 3D Scroll Reveal & Mouse Tilt
-        const revealTargets = document.querySelectorAll('.tilt-card, section .glass-panel');
+        // 7. Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
         if ('IntersectionObserver' in window) {
-            revealTargets.forEach(el => el.classList.add('reveal-3d'));
-            const observer3D = new IntersectionObserver((entries) => {
-                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active-3d'); observer3D.unobserve(entry.target); } });
-            }, { threshold: 0.08 });
-            revealTargets.forEach(el => observer3D.observe(el));
-        }
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -8;
-                    const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 8;
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-                });
-                card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'; });
-            });
-        }
+            const obs = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('active'); obs.unobserve(en.target); } }), { threshold: 0.1 });
+            reveals.forEach(el => obs.observe(el));
+        } else { reveals.forEach(el => el.classList.add('active')); }
     </script>
 </body>
 </html>
+```[cite: 1, 4, 6, 7]
