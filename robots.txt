@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nyra-anaikatti.netlify.app/sitemap.xml
+Sitemap: https://nyra-anaikatti.pages.dev/sitemap.xml
