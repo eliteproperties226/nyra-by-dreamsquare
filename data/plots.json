@@ -1,80 +1,80 @@
 {
-  "note": "73 plots, sizes from NYRA Phase 1 brochure (p.10). Price Rs 5.5 lakh/cent confirmed by Muthu 2027-01-01; totals are estimates, confirm on WhatsApp 84282 00777. Status 'to-confirm' = enquire for availability; admin updates statuses and exports this file. Facing derived from brochure layout (compass N up): plot front toward its sub road (East 28, West 37), plots 1-2 South to main road, plots 68-73 North to main road; south-row plots also touch main road — confirm exact facing on site visit; admin can correct facing.",
+  "note": "73 plots, sizes from current NYRA plot layout PDF supplied by Muthu 2027-01-02 (layout plan + area table, total 1011.64 cents / 440669.66 sqft). Price Rs 5.5 lakh/cent confirmed by Muthu 2027-01-01; totals are estimates, confirm on WhatsApp 84282 00777. Status 'to-confirm' = enquire for availability; admin updates statuses and exports this file. Facing derived from current layout (compass N up): west-column plots face West to their 25ft road, east-column plots face East, plots 1-6 North to 30ft road, plots 7-8 South to 30ft road (dual road access - confirm exact facing on site visit); admin can correct facing.",
   "project": "NYRA — Anaikatti",
   "total_plots": 73,
-  "size_range_cents": "8.85-20.95",
+  "size_range_cents": "9.24-22.29",
   "indicative_rate_per_cent_inr": 550000,
   "plots": [
     {
       "number": "1",
-      "cents": 20.45,
-      "sqft": 8907.53,
-      "sqm": 827.84,
-      "facing": "South",
+      "cents": 22.29,
+      "sqft": 9711.0,
+      "sqm": 902.51,
+      "facing": "North",
       "status": "to-confirm"
     },
     {
       "number": "2",
-      "cents": 13.8,
-      "sqft": 6009.4,
-      "sqm": 558.49,
-      "facing": "South",
+      "cents": 13.85,
+      "sqft": 6034.64,
+      "sqm": 560.84,
+      "facing": "North",
       "status": "to-confirm"
     },
     {
       "number": "3",
       "cents": 18.81,
-      "sqft": 8192.6,
-      "sqm": 761.39,
-      "facing": "East",
+      "sqft": 8194.22,
+      "sqm": 761.54,
+      "facing": "North",
       "status": "to-confirm"
     },
     {
       "number": "4",
       "cents": 18.81,
-      "sqft": 8192.6,
-      "sqm": 761.39,
-      "facing": "East",
+      "sqft": 8193.23,
+      "sqm": 761.45,
+      "facing": "North",
       "status": "to-confirm"
     },
     {
       "number": "5",
       "cents": 18.86,
-      "sqft": 8214.4,
-      "sqm": 763.42,
-      "facing": "East",
+      "sqft": 8217.56,
+      "sqm": 763.71,
+      "facing": "North",
       "status": "to-confirm"
     },
     {
       "number": "6",
-      "cents": 10.56,
-      "sqft": 4599.69,
-      "sqm": 427.48,
-      "facing": "West",
+      "cents": 10.4,
+      "sqft": 4528.17,
+      "sqm": 420.83,
+      "facing": "North",
       "status": "to-confirm"
     },
     {
       "number": "7",
-      "cents": 18.01,
-      "sqft": 7842.7,
-      "sqm": 728.88,
-      "facing": "West",
+      "cents": 18.1,
+      "sqft": 7884.36,
+      "sqm": 732.75,
+      "facing": "South",
       "status": "to-confirm"
     },
     {
       "number": "8",
-      "cents": 20.95,
-      "sqft": 9124.43,
-      "sqm": 848.0,
-      "facing": "West",
+      "cents": 20.96,
+      "sqft": 9130.63,
+      "sqm": 848.57,
+      "facing": "South",
       "status": "to-confirm"
     },
     {
       "number": "9",
-      "cents": 12.34,
-      "sqft": 5372.72,
-      "sqm": 499.32,
-      "facing": "West",
+      "cents": 12.47,
+      "sqft": 5433.85,
+      "sqm": 505.0,
+      "facing": "East",
       "status": "to-confirm"
     },
     {
@@ -87,70 +87,46 @@
     },
     {
       "number": "11",
-      "cents": 12.48,
-      "sqft": 5433.85,
-      "sqm": 505.0,
+      "cents": 12.33,
+      "sqft": 5372.72,
+      "sqm": 499.32,
       "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "12",
-      "cents": 8.85,
-      "sqft": 3855.01,
-      "sqm": 358.27,
-      "facing": "East",
+      "cents": 12.4,
+      "sqft": 5400,
+      "sqm": 501.86,
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "13",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "14",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
       "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "15",
-      "cents": 12.4,
-      "sqft": 5400.0,
-      "sqm": 501.86,
+      "cents": 10.94,
+      "sqft": 4764.52,
+      "sqm": 442.8,
       "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "16",
-      "cents": 12.4,
-      "sqft": 5400.0,
-      "sqm": 501.86,
-      "facing": "West",
-      "status": "to-confirm"
-    },
-    {
-      "number": "17",
-      "cents": 12.4,
-      "sqft": 5400.0,
-      "sqm": 501.86,
-      "facing": "West",
-      "status": "to-confirm"
-    },
-    {
-      "number": "18",
-      "cents": 12.4,
-      "sqft": 5400.0,
-      "sqm": 501.86,
-      "facing": "West",
-      "status": "to-confirm"
-    },
-    {
-      "number": "19",
       "cents": 14.56,
       "sqft": 6340.26,
       "sqm": 589.24,
@@ -158,137 +134,161 @@
       "status": "to-confirm"
     },
     {
-      "number": "20",
-      "cents": 14.69,
-      "sqft": 6397.07,
-      "sqm": 594.52,
+      "number": "17",
+      "cents": 12.4,
+      "sqft": 5400,
+      "sqm": 501.86,
       "facing": "East",
+      "status": "to-confirm"
+    },
+    {
+      "number": "18",
+      "cents": 12.4,
+      "sqft": 5400,
+      "sqm": 501.86,
+      "facing": "East",
+      "status": "to-confirm"
+    },
+    {
+      "number": "19",
+      "cents": 12.4,
+      "sqft": 5400,
+      "sqm": 501.86,
+      "facing": "East",
+      "status": "to-confirm"
+    },
+    {
+      "number": "20",
+      "cents": 12.4,
+      "sqft": 5400,
+      "sqm": 501.86,
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "21",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "22",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "23",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "24",
-      "cents": 12.4,
-      "sqft": 5400.0,
-      "sqm": 501.86,
+      "cents": 14.69,
+      "sqft": 6397.07,
+      "sqm": 594.52,
       "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "25",
-      "cents": 12.4,
-      "sqft": 5400.0,
-      "sqm": 501.86,
-      "facing": "West",
+      "cents": 19.63,
+      "sqft": 8550.16,
+      "sqm": 794.62,
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "26",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "27",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "28",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "29",
-      "cents": 19.63,
-      "sqft": 8550.16,
-      "sqm": 794.62,
-      "facing": "West",
+      "cents": 12.4,
+      "sqft": 5400,
+      "sqm": 501.86,
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "30",
-      "cents": 19.64,
-      "sqft": 8556.35,
-      "sqm": 795.2,
-      "facing": "East",
+      "cents": 12.4,
+      "sqft": 5400,
+      "sqm": 501.86,
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "31",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "32",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "33",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "34",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "35",
-      "cents": 12.4,
-      "sqft": 5400.0,
-      "sqm": 501.86,
-      "facing": "East",
+      "cents": 19.64,
+      "sqft": 8556.35,
+      "sqm": 795.2,
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "36",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
       "facing": "East",
       "status": "to-confirm"
@@ -296,49 +296,49 @@
     {
       "number": "37",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "38",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "39",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "40",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "41",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "42",
-      "cents": 19.34,
+      "cents": 19.33,
       "sqft": 8421.59,
       "sqm": 782.68,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
@@ -352,7 +352,7 @@
     {
       "number": "44",
       "cents": 9.71,
-      "sqft": 4230.0,
+      "sqft": 4230,
       "sqm": 393.12,
       "facing": "West",
       "status": "to-confirm"
@@ -360,7 +360,7 @@
     {
       "number": "45",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
       "facing": "West",
       "status": "to-confirm"
@@ -368,55 +368,55 @@
     {
       "number": "46",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "47",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "48",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "49",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "50",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "51",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "East",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "52",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
       "facing": "East",
       "status": "to-confirm"
@@ -424,7 +424,7 @@
     {
       "number": "53",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
       "facing": "East",
       "status": "to-confirm"
@@ -432,7 +432,7 @@
     {
       "number": "54",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
       "facing": "East",
       "status": "to-confirm"
@@ -440,41 +440,41 @@
     {
       "number": "55",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "56",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "57",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "58",
       "cents": 12.4,
-      "sqft": 5400.0,
+      "sqft": 5400,
       "sqm": 501.86,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "59",
       "cents": 9.71,
-      "sqft": 4230.0,
+      "sqft": 4230,
       "sqm": 393.12,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
@@ -482,7 +482,7 @@
       "cents": 10.75,
       "sqft": 4682.87,
       "sqm": 435.21,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
@@ -490,7 +490,7 @@
       "cents": 10.91,
       "sqft": 4750.89,
       "sqm": 441.53,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
@@ -498,7 +498,7 @@
       "cents": 15.45,
       "sqft": 6729.89,
       "sqm": 625.45,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
@@ -506,7 +506,7 @@
       "cents": 14.92,
       "sqft": 6499.53,
       "sqm": 604.05,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
@@ -514,55 +514,55 @@
       "cents": 17.52,
       "sqft": 7629.83,
       "sqm": 709.09,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "65",
       "cents": 20.08,
-      "sqft": 8746.47,
-      "sqm": 812.87,
-      "facing": "West",
+      "sqft": 8745.0,
+      "sqm": 812.73,
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "66",
       "cents": 17.22,
-      "sqft": 7500.0,
+      "sqft": 7500,
       "sqm": 697.03,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "67",
       "cents": 17.22,
-      "sqft": 7500.0,
+      "sqft": 7500,
       "sqm": 697.03,
-      "facing": "West",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "68",
       "cents": 17.22,
-      "sqft": 7500.0,
+      "sqft": 7500,
       "sqm": 697.03,
-      "facing": "North",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "69",
       "cents": 17.22,
-      "sqft": 7500.0,
+      "sqft": 7500,
       "sqm": 697.03,
-      "facing": "North",
+      "facing": "East",
       "status": "to-confirm"
     },
     {
       "number": "70",
-      "cents": 13.67,
-      "sqft": 5953.68,
-      "sqm": 553.32,
-      "facing": "North",
+      "cents": 17.5,
+      "sqft": 7625.0,
+      "sqm": 708.64,
+      "facing": "West",
       "status": "to-confirm"
     },
     {
@@ -570,7 +570,7 @@
       "cents": 15.05,
       "sqft": 6556.41,
       "sqm": 609.33,
-      "facing": "North",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
@@ -578,15 +578,15 @@
       "cents": 14.35,
       "sqft": 6251.23,
       "sqm": 580.97,
-      "facing": "North",
+      "facing": "West",
       "status": "to-confirm"
     },
     {
       "number": "73",
-      "cents": 16.1,
-      "sqft": 7013.15,
-      "sqm": 651.78,
-      "facing": "North",
+      "cents": 16.06,
+      "sqft": 6995.0,
+      "sqm": 650.09,
+      "facing": "West",
       "status": "to-confirm"
     }
   ]
