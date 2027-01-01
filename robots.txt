@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
 Sitemap: https://nyra-anaikatti.pages.dev/sitemap.xml
