@@ -1,763 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0f5c45">
-    <title>Admin Panel | NYRA by Dream Square</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Square Admin — NYRA Anaikatti</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/nyra-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@500;600&family=Noto+Serif+Malayalam:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#193940;--green2:#102a2f;--ivory:#eef4ef;--cream:#fcfefb;--gold:#9BF272;--gold2:#9BF272;--ink:#193940;--mut:#4d6266;--line:#d3dee2;--wa:#1f9d4d;--mist:#BAC8D9;--fresh:#7ABF5A}
+*{box-sizing:border-box}body{margin:0;font-family:"Manrope","Segoe UI",system-ui,Roboto,sans-serif;background:var(--ivory);color:var(--ink)}
+header{background:var(--green2);color:#fff;padding:16px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-family:"Fraunces",Georgia,serif;letter-spacing:.18em;font-size:20px}header b span{color:var(--gold2)}
+header a{color:#BAC8D9;margin-left:auto}
+.banner{background:#e9f6df;border-bottom:2px solid var(--fresh);padding:14px 22px;font-size:14px}
+.banner b{color:#2f6121}
+nav.tabs{display:flex;gap:8px;padding:16px 22px 0;flex-wrap:wrap}
+nav.tabs button{padding:11px 20px;border-radius:999px;border:1px solid var(--green);background:var(--cream);color:var(--green);font:inherit;font-weight:700;cursor:pointer}
+nav.tabs button.on{background:var(--green);color:#fff}
+main{padding:22px;max-width:1240px;margin:auto}
+section.tab{display:none}section.tab.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{font-family:"Fraunces",Georgia,serif;font-size:32px;color:var(--green);display:block}.stat span{color:var(--mut);font-size:13px}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
+h2{font-family:"Fraunces",Georgia,serif;color:var(--green);margin:4px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--green)}tr:hover td{background:#eef6ec}
+.btn{display:inline-block;background:var(--gold);color:#193940;border:1px solid var(--gold);font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.ghost{background:transparent;color:var(--green);border-color:var(--green)}.btn.small{padding:6px 14px;font-size:13px}
+.btn.danger{background:#fff;color:#a33;border-color:#d9a3a3}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
+label{font-weight:600;font-size:13px;color:var(--green)}input,select,textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #bccdd4;border-radius:10px;font:inherit;background:#fff}
+.pill{display:inline-block;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.available{background:#e2f4e7;color:#1c7a3d}.pill.reserved{background:#fdf0d3;color:#96690f}.pill.sold{background:#fbe3e3;color:#a33}.pill.to-confirm{background:#e3ebf2;color:#42586a}
+.pill.lead{background:#e2efe0;color:#2f6121}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.note{color:var(--mut);font-size:13px}.demo{background:#fbe3e3;color:#a33;font-weight:700;padding:2px 10px;border-radius:999px;font-size:12px}
+@media(max-width:700px){table{font-size:12px}th,td{padding:7px 4px}}
+</style></head>
+<body>
+<header><b>DREAM <span>SQUARE</span></b><span>Admin Dashboard — NYRA Anaikatti</span><a href="index.html">← View website</a></header>
+<div class="banner"><b>Bro, plot status change panna:</b> Plots tab-la 73 plot-um ready-a load aagum. Ovvoru plot-oda status-a Available / Reserved / Sold-nu Edit panni Save pannunga. Apram <b>Export plots.json</b> click panni, andha file-a Raksha-ku anuppunga — website-la upload panna dhaan public page-la status maarum (admin changes indha browser-la mattum dhaan save aagum).<br><br><b>Browser-local admin (no secure login yet).</b> Plots, leads and site visits below are saved only in <b>this browser</b> (localStorage) — clearing browser data erases them, and leads submitted on customers' phones do <b>not</b> reach here (they arrive on WhatsApp 84282 00777). For a secure single-admin login + shared database, complete <b>SETUP-SUPABASE.md</b> (free Supabase project; free tier pauses after 1 week of inactivity and has no automatic backups). Do not share this page link publicly.</div>
+<nav class="tabs">
+<button data-tab="overview" class="on">Overview</button>
+<button data-tab="plots">Plots</button>
+<button data-tab="leads">Leads CRM</button>
+<button data-tab="visits">Site Visits</button>
+<button data-tab="settings">Settings / Content</button>
+</nav>
+<main>
+<section class="tab on" id="tab-overview">
+<div class="cards" id="stats"></div>
+<div class="panel"><h2>How this works</h2>
+<ul>
+<li><b>Plots:</b> all <b>73 real plots</b> (brochure sizes, ₹5.5 lakh/cent) load automatically. Edit each plot's status (Available / Reserved / Sold), then <b>Export plots.json</b> and send the file for upload to <code>data/plots.json</code> — only then does the public page change. Until statuses are set, public cards honestly say “Enquire for availability”.</li>
+<li><b>Leads:</b> website forms open WhatsApp to 84282 00777. Add/maintain leads here for follow-up (same-browser copies from form tests also appear). Pipeline: New → Contacted → Interested → Site Visit Scheduled → Visited → Negotiation → Converted. Export CSV anytime.</li>
+<li><b>Site Visits:</b> leads with a visit date appear here automatically.</li>
+<li><b>Secure login + shared data:</b> needs Supabase setup by Muthu — see SETUP-SUPABASE.md. No customer login exists, by design.</li>
+</ul></div>
+<div class="panel"><h2>Recent leads</h2><div id="recent-leads"></div></div>
+</section>
 
-    <!-- Firebase App & Firestore SDK (Real-Time Live Sync) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<section class="tab" id="tab-plots">
+<div class="panel"><h2>Add / edit plot</h2>
+<form class="grid" id="plot-form">
+<label>Plot number*<input name="number" required placeholder="e.g. 12"></label>
+<label>Size (cents)*<input name="cents" type="number" step="0.01" min="0" required placeholder="e.g. 12.40"></label>
+<label>Facing<select name="facing"><option value="">To-confirm</option><option>East</option><option>West</option><option>North</option><option>South</option><option>North-East</option><option>North-West</option><option>South-East</option><option>South-West</option></select></label>
+<label>Status<select name="status"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option><option value="to-confirm">To Confirm</option></select></label>
+<label>Rate / cent (₹, blank = indicative)<input name="rate_per_cent" type="number" min="0" placeholder="550000"></label>
+<label>Area (sq.ft)<input name="sqft" type="number" step="0.01" min="0" placeholder="e.g. 5400"></label>
+<label>Dimensions<input name="dimensions" placeholder="optional"></label>
+<button class="btn green" type="submit">Save plot</button>
+</form>
+<p class="note">Saving a plot number that already exists updates it. Prices are indicative estimates on the public site.</p></div>
+<div class="panel"><h2>Plot list <span id="plot-count" class="note"></span></h2>
+<div class="row">
+<button class="btn" id="export-plots">⬇ Export plots.json</button>
+<label class="btn ghost" style="cursor:pointer">⬆ Import plots.json<input type="file" id="import-plots" accept=".json,application/json" hidden></label>
+<button class="btn ghost" id="load-public">Load current public data/plots.json</button>
+<button class="btn ghost" id="demo-plots">Load DEMO plots (admin only)</button>
+<button class="btn danger" id="clear-plots">Clear all plots</button>
+</div>
+<p class="note">Demo plots are clearly labelled, exist only in this browser, and must never be exported to the public site. Export warns if demo plots are present.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Plot</th><th>Cents</th><th>Sq.ft</th><th>Facing</th><th>Status</th><th>Rate/cent</th><th>Est. total</th><th></th></tr></thead><tbody id="plot-rows"></tbody></table></div>
+</div></section>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        emeraldbrand: {
-                            950: '#083326',
-                            900: '#0b4433',
-                            800: '#0f5c45',
-                            700: '#147558',
-                            600: '#1a8f6c',
-                            500: '#24ad84',
-                        },
-                        tangerine: {
-                            100: '#FEEBD6',
-                            200: '#FCD5AC',
-                            300: '#F9B873',
-                            400: '#F28C28',
-                            500: '#D97312',
-                            600: '#B55B0A',
-                        }
-                    },
-                    fontFamily: {
-                        display: ['Cinzel', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        body {
-            background-color: #0f5c45;
-            color: #FFFFFF;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+<section class="tab" id="tab-leads">
+<div class="panel"><h2>Add lead</h2>
+<form class="grid" id="lead-form">
+<label>Name*<input name="name" required></label>
+<label>Mobile / WhatsApp*<input name="mobile" required inputmode="tel"></label>
+<label>Interested plot<input name="plot"></label>
+<label>Budget<select name="budget"><option value="">Select</option><option>Under ₹50 lakh</option><option>₹50 lakh – ₹1 crore</option><option>₹1 crore+</option></select></label>
+<label>Language<select name="language"><option>English</option><option>Tamil</option><option>Malayalam</option></select></label>
+<label>Visit date<input name="visit_date" type="date"></label>
+<label>Status<select name="status" id="lead-status"></select></label>
+<label>Notes<input name="notes"></label>
+<button class="btn green" type="submit">Add lead</button>
+</form></div>
+<div class="panel"><h2>Lead pipeline</h2>
+<div class="row">
+<label>Filter status<select id="lead-filter"><option value="all">All</option></select></label>
+<label>Search<input id="lead-search" type="search" placeholder="name / mobile / plot"></label>
+<button class="btn" id="export-csv">⬇ Export CSV</button>
+</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Plot</th><th>Budget</th><th>Visit</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="lead-rows"></tbody></table></div>
+</div></section>
 
-        /* Static Background Image Layer (image_2.jpeg) */
-        #bg-image-layer {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            height: 100dvh;
-            z-index: 0;
-            pointer-events: none;
-            background-image:
-                linear-gradient(
-                    180deg,
-                    rgba(15, 92, 69, 0.78) 0%,
-                    rgba(11, 68, 51, 0.76) 45%,
-                    rgba(8, 51, 38, 0.94) 100%
-                ),
-                url('image_2.jpeg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
+<section class="tab" id="tab-visits">
+<div class="panel"><h2>Site visits</h2>
+<p class="note">Leads with a preferred visit date. Confirm every visit on WhatsApp (84282 00777) — this list alone does not confirm anything to the customer.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Visit date</th><th>Time</th><th>Name</th><th>Mobile</th><th>Visitors</th><th>Plot</th><th>Status</th><th></th></tr></thead><tbody id="visit-rows"></tbody></table></div>
+</div></section>
 
-        /* Glassmorphism Panels (Matches index.html) */
-        .glass-panel {
-            background: rgba(15, 92, 69, 0.84);
-            background: linear-gradient(145deg, rgba(15, 92, 69, 0.82) 0%, rgba(11, 68, 51, 0.90) 100%);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(242, 140, 40, 0.35);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-        }
+<section class="tab" id="tab-settings">
+<div class="panel"><h2>Site settings (reference)</h2>
+<form class="grid" id="settings-form">
+<label>Indicative rate / cent (₹)<input name="rate" type="number" min="0"></label>
+<label>WhatsApp / phone<input name="phone"></label>
+<label>Email<input name="email"></label>
+<label>Instagram<input name="instagram"></label>
+<button class="btn green" type="submit">Save in this browser</button>
+</form>
+<p class="note">Reference only for now — public pages use the values in the site files. Changing price/contact on the live site is done by editing the site + <code>data/plots.json</code> (rate) and redeploying, or via Supabase after setup.</p></div>
+<div class="panel"><h2>Content checklist</h2>
+<ul>
+<li>Plot statuses → Plots tab (73 plots pre-loaded) → set Available/Reserved/Sold → Export plots.json → send file for upload to <code>data/plots.json</code></li>
+<li>Other project names/details → replace “Upcoming Project” cards on Projects page</li>
+<li>Real 3D walkthrough → needs 3D model / 360° assets; current 3D page is an interactive render viewer (artist impressions)</li>
+<li>Testimonials → real customers only, with permission</li>
+<li>Domain → choose and update canonical/sitemap; pages.dev works free meanwhile</li>
+<li>Secure admin + shared leads → SETUP-SUPABASE.md</li>
+</ul></div>
+</section>
+</main>
+<script src="assets/supabase-config.js"></script>
+<script>
+(function(){
+"use strict";
+var PIPELINE=["New","Contacted","Interested","Site Visit Scheduled","Visited","Negotiation","Converted"];
+var $=function(id){return document.getElementById(id)};
+var load=function(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+var save=function(k,v){localStorage.setItem(k,JSON.stringify(v))};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var fmt=function(n){if(n>=1e7)return"₹"+(n/1e7).toFixed(2).replace(/\.?0+$/,"")+" crore";if(n>=1e5)return"₹"+(n/1e5).toFixed(1).replace(/\.0$/,"")+" lakh";return"₹"+Math.round(n).toLocaleString("en-IN")};
+var plots=load("ds_plots_admin",[]), leads=load("ds_leads",[]);
+var settings=load("ds_settings",{rate:550000,phone:"84282 00777",email:"eliteproperties.226@gmail.com",instagram:"@dreamsquare.226"});
 
-        .glass-nav {
-            background: rgba(15, 92, 69, 0.94);
-            -webkit-backdrop-filter: blur(16px);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(242, 140, 40, 0.35);
-        }
+document.querySelectorAll("nav.tabs button").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll("nav.tabs button").forEach(function(o){o.classList.remove("on")});b.classList.add("on");
+ document.querySelectorAll("section.tab").forEach(function(s){s.classList.remove("on")});
+ $("tab-"+b.getAttribute("data-tab")).classList.add("on");render();})});
 
-        .text-tangerine-gradient {
-            background: linear-gradient(135deg, #FFFFFF 0%, #FCD5AC 40%, #F28C28 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: #FCD5AC;
-        }
-    </style>
-</head>
-<body class="font-sans antialiased min-h-screen relative"><div style="background:#14342a;color:#f7f3ea;padding:12px 20px;font-family:sans-serif;font-size:14px"><strong>Internal tool — not secure login.</strong> This page edits data in this browser only (localStorage). Secure single-admin login + shared database needs the Supabase setup documented in README-REDESIGN.md. Do not share this link publicly.</div>
+function stats(){
+ var c={available:0,reserved:0,sold:0};plots.forEach(function(p){if(c[p.status]!=null)c[p.status]++});
+ var visits=leads.filter(function(l){return l.visit_date}).length;
+ var conv=leads.filter(function(l){return l.status==="Converted"}).length;
+ $("stats").innerHTML=[[plots.length,"Total plots (admin list)"],[c.available,"Available"],[c.reserved,"Reserved"],[c.sold,"Sold"],
+  [leads.length,"Total leads"],[visits,"Site visits"],[conv,"Converted"]]
+  .map(function(x){return'<div class="stat"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
+ $("recent-leads").innerHTML=leads.length?leadTable(leads.slice(0,5),true):'<p class="note">No leads yet in this browser. Website enquiries arrive on WhatsApp 84282 00777 — add them in Leads CRM.</p>';
+}
+function renderPlots(){
+ $("plot-count").textContent="("+plots.length+")";
+ $("plot-rows").innerHTML=plots.length?plots.map(function(p,i){
+  var rate=p.rate_per_cent||settings.rate;
+  return"<tr><td><b>"+esc(p.number)+"</b>"+(p.demo?' <span class="demo">DEMO</span>':"")+"</td><td>"+esc(p.cents)+"</td><td>"+(p.sqft?Number(p.sqft).toLocaleString("en-IN"):"—")+"</td><td>"+esc(p.facing||"—")+
+  '</td><td><span class="pill '+esc(p.status)+'">'+esc(p.status)+"</span></td><td>"+fmt(rate)+"</td><td>"+fmt(p.cents*rate)+
+  '</td><td><button class="btn ghost small" data-edit="'+i+'">Edit</button> <button class="btn danger small" data-del="'+i+'">Delete</button></td></tr>'}).join("")
+  :'<tr><td colspan="7" class="note">No plots yet. Add real plots above, or load DEMO plots to see how it works (admin only).</td></tr>';
+ document.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){plots.splice(+b.getAttribute("data-del"),1);save("ds_plots_admin",plots);render()})});
+ document.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(){
+  var p=plots[+b.getAttribute("data-edit")],f=$("plot-form");
+  f.number.value=p.number;f.cents.value=p.cents;f.facing.value=p.facing||"";f.status.value=p.status;
+  f.rate_per_cent.value=p.rate_per_cent||"";f.sqft.value=p.sqft||"";f.dimensions.value=p.dimensions||"";f.number.focus();})});
+}
+$("plot-form").addEventListener("submit",function(e){e.preventDefault();var f=e.target;
+ var p={number:f.number.value.trim(),cents:parseFloat(f.cents.value),facing:f.facing.value,status:f.status.value,
+        rate_per_cent:f.rate_per_cent.value?parseFloat(f.rate_per_cent.value):null,sqft:f.sqft.value?parseFloat(f.sqft.value):null,dimensions:f.dimensions.value.trim()};
+ if(!p.number||!(p.cents>0)){alert("Plot number and size (cents) are required.");return}
+ var i=plots.findIndex(function(x){return String(x.number)===p.number});
+ if(i>=0)plots[i]=Object.assign({},plots[i],p,{demo:false});else plots.push(p);
+ plots.sort(function(a,b){return String(a.number).localeCompare(String(b.number),undefined,{numeric:true})});
+ save("ds_plots_admin",plots);f.reset();render();});
+$("export-plots").addEventListener("click",function(){
+ if(plots.some(function(p){return p.demo})&&!confirm("WARNING: DEMO plots are in this list. Demo data must NEVER go on the public site. Export anyway?"))return;
+ var data={note:"73 plots, sizes from NYRA Phase 1 brochure. Price Rs 5.5 lakh/cent; totals are estimates, confirm on WhatsApp 84282 00777. Status to-confirm = enquire for availability.",
+  project:"NYRA — Anaikatti",total_plots:plots.filter(function(p){return!p.demo}).length,indicative_rate_per_cent_inr:+settings.rate||550000,
+  plots:plots.filter(function(p){return!p.demo}).map(function(p){var o={number:p.number,cents:p.cents,facing:p.facing||"",status:p.status};if(p.sqft)o.sqft=p.sqft;if(p.sqm)o.sqm=p.sqm;
+   if(p.rate_per_cent)o.rate_per_cent=p.rate_per_cent;if(p.dimensions)o.dimensions=p.dimensions;return o})};
+ download("plots.json",JSON.stringify(data,null,2),"application/json");
+ alert("plots.json downloaded ("+data.plots.length+" real plots, demo excluded). Upload it to data/plots.json in GitHub repo eliteproperties226/nyra-by-dreamsquare to update the public Plots page.");});
+$("import-plots").addEventListener("change",function(e){var file=e.target.files[0];if(!file)return;
+ file.text().then(function(txt){var d=JSON.parse(txt);var arr=Array.isArray(d)?d:d.plots;
+  if(!Array.isArray(arr))throw new Error("bad format");
+  plots=arr;save("ds_plots_admin",plots);render();alert("Imported "+arr.length+" plots into this browser.");})
+ .catch(function(){alert("Could not read that file — expected plots.json format.")});});
+$("load-public").addEventListener("click",function(){
+ fetch("data/plots.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+  plots=d.plots||[];if(d.indicative_rate_per_cent_inr){settings.rate=d.indicative_rate_per_cent_inr;save("ds_settings",settings)}
+  save("ds_plots_admin",plots);render();alert("Loaded "+plots.length+" plots from public data/plots.json.");})
+ .catch(function(){alert("Could not fetch data/plots.json (open admin via the website/local server, not file://).")});});
+$("demo-plots").addEventListener("click",function(){
+ plots=[{number:"D-1",cents:9.5,facing:"East",status:"available",demo:true},{number:"D-2",cents:12.4,facing:"North",status:"reserved",demo:true},
+        {number:"D-3",cents:15,facing:"East",status:"sold",demo:true},{number:"D-4",cents:11.25,facing:"West",status:"available",demo:true}];
+ save("ds_plots_admin",plots);render();alert("DEMO plots loaded — admin only, never export these to the public site.");});
+$("clear-plots").addEventListener("click",function(){if(confirm("Clear all plots in this browser?")){plots=[];save("ds_plots_admin",plots);render()}});
 
-    <!-- Background Image (image_2.jpeg) -->
-    <div id="bg-image-layer" aria-hidden="true"></div>
-
-    <!-- LOGIN SCREEN -->
-    <div id="login-screen" class="relative z-10 min-h-screen flex items-center justify-center px-4">
-        <div class="glass-panel rounded-3xl p-8 sm:p-10 max-w-md w-full text-center border border-tangerine-400/50">
-            <div class="w-16 h-16 rounded-2xl bg-tangerine-400/20 border border-tangerine-400/50 flex items-center justify-center text-tangerine-300 text-2xl mx-auto mb-5 shadow-lg">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-            <h1 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wider">NYRA <span class="text-tangerine-gradient">ADMIN</span></h1>
-            <p class="text-xs uppercase tracking-[0.22em] text-tangerine-200 mt-1.5 mb-7">Dreamsquare Live Cloud Control</p>
-
-            <form id="login-form" class="space-y-4">
-                <div>
-                    <label for="admin-pin" class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-2 text-left">Admin Security PIN</label>
-                    <input type="password" id="admin-pin" placeholder="Enter PIN" required class="w-full px-4 py-3.5 rounded-xl bg-emeraldbrand-950/90 border border-tangerine-400/40 text-white text-center text-lg tracking-widest focus:outline-none focus:border-tangerine-400">
-                </div>
-                <p id="login-error" class="hidden text-xs text-rose-300 font-medium">Incorrect PIN. Please try again.</p>
-                <button type="submit" class="w-full py-3.5 rounded-full bg-tangerine-400 text-white font-bold text-sm shadow-lg hover:bg-tangerine-500 active:scale-[0.98] transition">
-                    Unlock Admin Dashboard
-                </button>
-            </form>
-            <a href="index.html" class="inline-block mt-6 text-xs text-tangerine-200 hover:text-white underline transition">
-                <i class="fa-solid fa-arrow-left mr-1"></i> Back to User Website
-            </a>
-        </div>
-    </div>
-
-    <!-- ADMIN DASHBOARD -->
-    <div id="admin-dashboard" class="hidden relative z-10 pb-16">
-        <header class="glass-nav sticky top-0 z-40">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <svg class="w-9 h-9" viewBox="0 0 140 130" role="img" aria-label="NYRA Monogram">
-                        <path d="M 96 52 C 94 28, 70 18, 48 24 C 24 31, 16 58, 30 76 C 42 91, 66 86, 70 63" fill="none" stroke="#F28C28" stroke-width="4.5" stroke-linecap="round"/>
-                        <path d="M 38 87 C 54 103, 84 98, 96 76" fill="none" stroke="#F28C28" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle cx="31" cy="88" r="4.5" fill="#F28C28"/>
-                        <path d="M 70 62 C 60 63, 52 56, 53 47 C 61 46, 68 52, 70 62 Z" fill="#FFFFFF"/>
-                        <path d="M 70 62 C 65 51, 67 41, 74 37 C 79 44, 77 54, 70 62 Z" fill="#F28C28"/>
-                        <path d="M 70 62 C 74 51, 82 45, 90 46 C 89 55, 80 61, 70 62 Z" fill="#FFFFFF"/>
-                        <path d="M 85 102 L 85 73 L 111 100 L 111 16" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <div>
-                        <span class="font-display text-lg sm:text-xl font-bold text-white tracking-wider">NYRA <span class="text-tangerine-gradient">ADMIN</span></span>
-                        <span class="block text-[11px] text-emerald-300"><i class="fa-solid fa-circle text-[7px] mr-1.5 animate-pulse"></i>Live Firebase Cloud Sync Active</span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <a href="index.html" class="px-4 py-2 rounded-full border border-tangerine-400/60 bg-tangerine-400/15 text-white text-xs sm:text-sm font-semibold hover:bg-tangerine-400 transition">
-                        <i class="fa-solid fa-arrow-left mr-1.5"></i>User Page
-                    </a>
-                    <button id="logout-btn" type="button" class="px-4 py-2 rounded-full bg-rose-900/70 border border-rose-400/40 text-rose-100 text-xs sm:text-sm font-medium hover:bg-rose-800 transition">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
-            <!-- Summary Counters -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="glass-panel rounded-2xl p-5">
-                    <p class="text-xs uppercase tracking-wider text-tangerine-200">Total Listed Plots</p>
-                    <p id="stat-total" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">0</p>
-                </div>
-                <div class="glass-panel rounded-2xl p-5 border-emerald-400/50">
-                    <p class="text-xs uppercase tracking-wider text-emerald-300">Available</p>
-                    <p id="stat-available" class="font-display text-2xl sm:text-3xl font-bold text-emerald-300 mt-1">0</p>
-                </div>
-                <div class="glass-panel rounded-2xl p-5 border-tangerine-400/60">
-                    <p class="text-xs uppercase tracking-wider text-tangerine-300">Reserved</p>
-                    <p id="stat-reserved" class="font-display text-2xl sm:text-3xl font-bold text-tangerine-300 mt-1">0</p>
-                </div>
-                <div class="glass-panel rounded-2xl p-5 border-rose-400/50">
-                    <p class="text-xs uppercase tracking-wider text-rose-300">Sold Out</p>
-                    <p id="stat-sold" class="font-display text-2xl sm:text-3xl font-bold text-rose-300 mt-1">0</p>
-                </div>
-            </div>
-
-            <!-- Add Extra Plot & Bulk Tools -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-2 glass-panel rounded-3xl p-6 sm:p-8">
-                    <h2 class="font-display text-lg font-bold text-white mb-5">
-                        <i class="fa-solid fa-plus-circle mr-2 text-tangerine-400"></i>Add Extra Plot
-                    </h2>
-                    <form id="plot-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-tangerine-200 mb-1.5">Plot No *</label>
-                            <input type="text" id="plot-no" required placeholder="e.g., Plot 74" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-tangerine-200 mb-1.5">Area (Cents) *</label>
-                            <input type="number" step="0.01" id="plot-cents" required placeholder="e.g., 12.40" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-tangerine-200 mb-1.5">Facing *</label>
-                            <select id="plot-facing" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                                <option value="East">East</option>
-                                <option value="North">North</option>
-                                <option value="North-East">North-East</option>
-                                <option value="West">West</option>
-                                <option value="South">South</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-tangerine-200 mb-1.5">Rate / Cent (Lakhs) *</label>
-                            <input type="number" step="0.05" id="plot-rate" value="5.50" required class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-tangerine-200 mb-1.5">Category / Highlight</label>
-                            <input type="text" id="plot-tag" placeholder="Standard / Corner / Forest View" value="Standard Villa Plot" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-tangerine-200 mb-1.5">Status *</label>
-                            <select id="plot-status" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                                <option value="Available">Available</option>
-                                <option value="Reserved">Reserved</option>
-                                <option value="Sold">Sold</option>
-                            </select>
-                        </div>
-                        <div class="sm:col-span-2 lg:col-span-3 pt-2">
-                            <button type="submit" class="px-6 py-3 rounded-full bg-tangerine-400 text-white font-bold text-sm hover:bg-tangerine-500 shadow-lg transition">
-                                <i class="fa-solid fa-plus mr-1.5"></i>Add Plot Live
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-4">
-                    <div>
-                        <h2 class="font-display text-lg font-bold text-white mb-2">
-                            <i class="fa-solid fa-wand-magic-sparkles mr-2 text-tangerine-400"></i>Bulk &amp; Layout Tools
-                        </h2>
-                        <p class="text-xs text-white/80 leading-relaxed mb-3">
-                            Changes sync instantly via Firebase to <strong class="text-tangerine-300">all customer phones</strong> viewing <strong>index.html</strong>.
-                        </p>
-                        <div class="flex gap-2">
-                            <input type="number" step="0.05" id="bulk-rate-input" placeholder="New Rate (e.g. 5.75)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-xs focus:outline-none focus:border-tangerine-400">
-                            <button type="button" id="apply-bulk-rate-btn" class="px-3.5 py-2 rounded-xl bg-tangerine-400/20 border border-tangerine-400/50 text-tangerine-200 text-xs font-semibold hover:bg-tangerine-400 hover:text-white whitespace-nowrap transition">
-                                Update All Rates
-                            </button>
-                        </div>
-                    </div>
-                    <div class="space-y-2">
-                        <button type="button" id="export-btn" class="w-full py-2.5 px-4 rounded-xl border border-tangerine-400/40 text-white text-xs font-semibold hover:bg-emeraldbrand-800 transition">
-                            <i class="fa-solid fa-download mr-1.5 text-tangerine-300"></i>Download JSON Backup
-                        </button>
-                        <button type="button" id="reset-defaults-btn" class="w-full py-2.5 px-4 rounded-xl border border-white/25 text-white/80 text-xs font-semibold hover:bg-emeraldbrand-800 transition">
-                            <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset All 73 Plots to PDF Exact
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Toast Notification -->
-            <div id="toast-msg" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-emeraldbrand-950 border border-tangerine-400 text-white text-sm font-semibold shadow-2xl"></div>
-
-            <!-- Editable Table -->
-            <div class="glass-panel rounded-3xl p-6 sm:p-8 overflow-hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="font-display text-lg font-bold text-white">All 73 Plots Editor (Live Database)</h2>
-                        <p class="text-xs text-tangerine-200/80">Exact PDF Layout: Total 1,011.64 Cents • 4,40,669.66 Sq.Ft. • 40,954.43 Sq.M</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <select id="filter-status-select" class="px-3.5 py-2 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-sm text-white focus:outline-none">
-                            <option value="All">All Status</option>
-                            <option value="Available">Available</option>
-                            <option value="Reserved">Reserved</option>
-                            <option value="Sold">Sold</option>
-                        </select>
-                        <input type="text" id="search-plot" placeholder="Search Plot 01 - Plot 73..." class="px-4 py-2 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-sm text-white placeholder-white/50 focus:outline-none focus:border-tangerine-400">
-                    </div>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[880px]">
-                        <thead>
-                            <tr class="border-b border-tangerine-400/35 text-xs uppercase tracking-wider text-tangerine-300">
-                                <th class="py-3.5 px-3">Plot No</th>
-                                <th class="py-3.5 px-3">Cents</th>
-                                <th class="py-3.5 px-3">Sq.Ft</th>
-                                <th class="py-3.5 px-3">Sq.M</th>
-                                <th class="py-3.5 px-3">Facing</th>
-                                <th class="py-3.5 px-3">Rate/Cent (L)</th>
-                                <th class="py-3.5 px-3">Est. Total</th>
-                                <th class="py-3.5 px-3">Category / Tag</th>
-                                <th class="py-3.5 px-3">Status</th>
-                                <th class="py-3.5 px-3 text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-plot-tbody" class="divide-y divide-white/10 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- EDIT PLOT POPUP MODAL -->
-    <div id="edit-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-emeraldbrand-950/85 backdrop-blur-md">
-        <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-tangerine-400/60 shadow-2xl relative">
-            <button type="button" id="close-modal-btn" aria-label="Close Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-tangerine-400 text-white flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <h3 class="font-display text-xl font-bold text-white mb-1">Edit <span id="modal-plot-title" class="text-tangerine-gradient">Plot</span></h3>
-            <p class="text-xs text-tangerine-200 mb-6">Changes will update live for all customers instantly.</p>
-
-            <form id="edit-modal-form" class="space-y-4">
-                <input type="hidden" id="edit-index">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-1.5">Plot No</label>
-                        <input type="text" id="edit-plotNo" required class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-1.5">Area (Cents)</label>
-                        <input type="number" step="0.01" id="edit-cents" required class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-1.5">Facing</label>
-                        <select id="edit-facing" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                            <option value="East">East</option>
-                            <option value="North">North</option>
-                            <option value="North-East">North-East</option>
-                            <option value="West">West</option>
-                            <option value="South">South</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-1.5">Rate / Cent (Lakhs)</label>
-                        <input type="number" step="0.05" id="edit-rate" required class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-1.5">Category / Tag</label>
-                    <input type="text" id="edit-tag" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm focus:outline-none focus:border-tangerine-400">
-                </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-wider text-tangerine-300 font-semibold mb-1.5">Status</label>
-                    <select id="edit-status" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldbrand-950/90 border border-white/25 text-white text-sm font-semibold focus:outline-none focus:border-tangerine-400">
-                        <option value="Available">Available</option>
-                        <option value="Reserved">Reserved</option>
-                        <option value="Sold">Sold</option>
-                    </select>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-3">
-                    <button type="button" id="cancel-modal-btn" class="px-5 py-2.5 rounded-full border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition">Cancel</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-full bg-tangerine-400 text-white text-sm font-bold shadow-lg hover:bg-tangerine-500 transition">
-                        <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save Live
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <script>
-        // 0. FIREBASE CONFIG (Connected to nyra-dreamsquare)
-        const firebaseConfig = {
-            apiKey: "AIzaSyAHDf0c5hbar0xVz_1p6ClMosyQx3ZRTjA",
-            authDomain: "nyra-dreamsquare.firebaseapp.com",
-            projectId: "nyra-dreamsquare",
-            storageBucket: "nyra-dreamsquare.firebasestorage.app",
-            messagingSenderId: "11835433433",
-            appId: "1:11835433433:web:cd5c413dd98626a28439c8",
-            measurementId: "G-LDTN25VFEV"
-        };
-
-        const ADMIN_PIN = '1433';
-        let db = null;
-        let PLOTS_COLLECTION = null;
-        let adminPlotsCache = [];
-
-        if (typeof firebase !== 'undefined') {
-            firebase.initializeApp(firebaseConfig);
-            db = firebase.firestore();
-            PLOTS_COLLECTION = db.collection('nyra_plots');
-        }
-
-        // Exact 73 Plots From NYRA Plot Layout.pdf
-        function buildAll73Plots() {
-            const facings = ['East', 'North', 'North-East', 'West'];
-            const exactPlots = [
-                { no: 1, sqm: 902.51, sqft: 9711.00, cents: 22.29 },
-                { no: 2, sqm: 560.84, sqft: 6034.64, cents: 13.85 },
-                { no: 3, sqm: 761.54, sqft: 8194.22, cents: 18.81 },
-                { no: 4, sqm: 761.45, sqft: 8193.23, cents: 18.81 },
-                { no: 5, sqm: 763.71, sqft: 8217.56, cents: 18.86 },
-                { no: 6, sqm: 420.83, sqft: 4528.17, cents: 10.40 },
-                { no: 7, sqm: 732.75, sqft: 7884.36, cents: 18.10 },
-                { no: 8, sqm: 848.57, sqft: 9130.63, cents: 20.96 },
-                { no: 9, sqm: 505.00, sqft: 5433.85, cents: 12.47 },
-                { no: 10, sqm: 500.77, sqft: 5388.24, cents: 12.37 },
-                { no: 11, sqm: 499.32, sqft: 5372.72, cents: 12.33 },
-                { no: 12, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 13, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 14, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 15, sqm: 442.80, sqft: 4764.52, cents: 10.94 },
-                { no: 16, sqm: 589.24, sqft: 6340.26, cents: 14.56 },
-                { no: 17, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 18, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 19, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 20, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 21, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 22, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 23, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 24, sqm: 594.52, sqft: 6397.07, cents: 14.69 },
-                { no: 25, sqm: 794.62, sqft: 8550.16, cents: 19.63 },
-                { no: 26, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 27, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 28, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 29, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 30, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 31, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 32, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 33, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 34, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 35, sqm: 795.20, sqft: 8556.35, cents: 19.64 },
-                { no: 36, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 37, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 38, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 39, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 40, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 41, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 42, sqm: 782.68, sqft: 8421.59, cents: 19.33 },
-                { no: 43, sqm: 374.11, sqft: 4025.44, cents: 9.24 },
-                { no: 44, sqm: 393.12, sqft: 4230.00, cents: 9.71 },
-                { no: 45, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 46, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 47, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 48, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 49, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 50, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 51, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 52, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 53, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 54, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 55, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 56, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 57, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 58, sqm: 501.86, sqft: 5400.00, cents: 12.40 },
-                { no: 59, sqm: 393.12, sqft: 4230.00, cents: 9.71 },
-                { no: 60, sqm: 435.21, sqft: 4682.87, cents: 10.75 },
-                { no: 61, sqm: 441.53, sqft: 4750.89, cents: 10.91 },
-                { no: 62, sqm: 625.45, sqft: 6729.89, cents: 15.45 },
-                { no: 63, sqm: 604.05, sqft: 6499.53, cents: 14.92 },
-                { no: 64, sqm: 709.09, sqft: 7629.83, cents: 17.52 },
-                { no: 65, sqm: 812.73, sqft: 8745.00, cents: 20.08 },
-                { no: 66, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
-                { no: 67, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
-                { no: 68, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
-                { no: 69, sqm: 697.03, sqft: 7500.00, cents: 17.22 },
-                { no: 70, sqm: 708.64, sqft: 7625.00, cents: 17.50 },
-                { no: 71, sqm: 609.33, sqft: 6556.41, cents: 15.05 },
-                { no: 72, sqm: 580.97, sqft: 6251.23, cents: 14.35 },
-                { no: 73, sqm: 650.09, sqft: 6995.00, cents: 16.06 }
-            ];
-
-            return exactPlots.map((p) => {
-                const num = String(p.no).padStart(2, '0');
-                let tag = 'Standard Villa Plot';
-                if (p.cents >= 20) tag = 'Grand Twin / Corner Plot';
-                else if (p.cents >= 16) tag = 'Premium Forest View';
-                else if (p.cents >= 13) tag = 'Spacious Villa Plot';
-                else if (p.cents < 11) tag = 'Compact Retreat Plot';
-                return {
-                    id: `plot_${num}`,
-                    orderIndex: p.no,
-                    plotNo: `Plot ${num}`,
-                    sqm: p.sqm,
-                    sqft: p.sqft,
-                    cents: p.cents,
-                    facing: facings[(p.no - 1) % facings.length],
-                    rate: 5.50,
-                    tag,
-                    status: 'Available'
-                };
-            });
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast-msg');
-            toast.innerHTML = `<i class="fa-solid fa-circle-check text-tangerine-300 mr-2"></i>${msg}`;
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 2600);
-        }
-
-        function updateStatsOnly(plots) {
-            document.getElementById('stat-total').textContent = plots.length;
-            document.getElementById('stat-available').textContent = plots.filter(p => p.status === 'Available').length;
-            document.getElementById('stat-reserved').textContent = plots.filter(p => p.status === 'Reserved').length;
-            document.getElementById('stat-sold').textContent = plots.filter(p => p.status === 'Sold').length;
-        }
-
-        // Auth Handling
-        const loginScreen = document.getElementById('login-screen');
-        const adminDashboard = document.getElementById('admin-dashboard');
-
-        if (sessionStorage.getItem('nyra_admin_auth') === 'true') {
-            loginScreen.classList.add('hidden');
-            adminDashboard.classList.remove('hidden');
-        }
-
-        document.getElementById('login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const pin = document.getElementById('admin-pin').value.trim();
-            if (pin === ADMIN_PIN) {
-                sessionStorage.setItem('nyra_admin_auth', 'true');
-                loginScreen.classList.add('hidden');
-                adminDashboard.classList.remove('hidden');
-                renderAdminTable();
-            } else {
-                document.getElementById('login-error').classList.remove('hidden');
-            }
-        });
-
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            sessionStorage.removeItem('nyra_admin_auth');
-            location.reload();
-        });
-
-        // Live Firebase Listener
-        if (PLOTS_COLLECTION) {
-            PLOTS_COLLECTION.orderBy('orderIndex').onSnapshot(async (snapshot) => {
-                if (snapshot.empty) {
-                    const batch = db.batch();
-                    buildAll73Plots().forEach(p => batch.set(PLOTS_COLLECTION.doc(p.id), p));
-                    await batch.commit();
-                    showToast('All 73 PDF exact plots uploaded to Firebase!');
-                    return;
-                }
-                const defaults = buildAll73Plots();
-                adminPlotsCache = snapshot.docs.map(doc => {
-                    const d = doc.data();
-                    const match = defaults.find(x => x.orderIndex === d.orderIndex);
-                    return { id: doc.id, ...match, ...d };
-                });
-                renderAdminTable();
-            });
-        } else {
-            adminPlotsCache = buildAll73Plots();
-            renderAdminTable();
-        }
-
-        // Quick Status Update
-        window.updatePlotStatus = async function(index, status) {
-            const plot = adminPlotsCache[index];
-            if (!plot) return;
-            plot.status = status;
-            if (PLOTS_COLLECTION) {
-                await PLOTS_COLLECTION.doc(plot.id).update({ status });
-                showToast(`${plot.plotNo} marked as ${status}!`);
-            } else {
-                renderAdminTable();
-            }
-        };
-
-        // Delete Plot
-        window.deletePlot = async function(index) {
-            const plot = adminPlotsCache[index];
-            if (!plot) return;
-            if (confirm(`Delete ${plot.plotNo} from live listing?`)) {
-                if (PLOTS_COLLECTION) {
-                    await PLOTS_COLLECTION.doc(plot.id).delete();
-                    showToast(`${plot.plotNo} deleted live!`);
-                } else {
-                    adminPlotsCache.splice(index, 1);
-                    renderAdminTable();
-                }
-            }
-        };
-
-        // Edit Modal Functions
-        const editModal = document.getElementById('edit-modal');
-        window.openEditModal = function(index) {
-            const plot = adminPlotsCache[index];
-            if (!plot) return;
-            document.getElementById('edit-index').value = index;
-            document.getElementById('modal-plot-title').textContent = plot.plotNo;
-            document.getElementById('edit-plotNo').value = plot.plotNo;
-            document.getElementById('edit-cents').value = plot.cents;
-            document.getElementById('edit-facing').value = plot.facing;
-            document.getElementById('edit-rate').value = plot.rate;
-            document.getElementById('edit-tag').value = plot.tag;
-            document.getElementById('edit-status').value = plot.status;
-            editModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        };
-
-        function closeEditModal() {
-            editModal.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        document.getElementById('close-modal-btn').addEventListener('click', closeEditModal);
-        document.getElementById('cancel-modal-btn').addEventListener('click', closeEditModal);
-        editModal.addEventListener('click', (e) => { if (e.target.id === 'edit-modal') closeEditModal(); });
-
-        document.getElementById('edit-modal-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const index = parseInt(document.getElementById('edit-index').value, 10);
-            const plot = adminPlotsCache[index];
-            if (!plot) return;
-
-            const updatedCents = parseFloat(document.getElementById('edit-cents').value);
-            const updates = {
-                plotNo: document.getElementById('edit-plotNo').value.trim(),
-                cents: updatedCents,
-                sqft: parseFloat((updatedCents * 435.6).toFixed(2)),
-                sqm: parseFloat((updatedCents * 40.4686).toFixed(2)),
-                facing: document.getElementById('edit-facing').value,
-                rate: parseFloat(document.getElementById('edit-rate').value),
-                tag: document.getElementById('edit-tag').value.trim() || 'Standard Villa Plot',
-                status: document.getElementById('edit-status').value
-            };
-
-            Object.assign(plot, updates);
-            if (PLOTS_COLLECTION) {
-                await PLOTS_COLLECTION.doc(plot.id).update(updates);
-                showToast(`${updates.plotNo} saved live for all users!`);
-            } else {
-                renderAdminTable();
-            }
-            closeEditModal();
-        });
-
-        // Render Table
-        function renderAdminTable() {
-            const plots = adminPlotsCache;
-            const searchTxt = (document.getElementById('search-plot').value || '').toLowerCase();
-            const statusFilter = document.getElementById('filter-status-select').value;
-            const tbody = document.getElementById('admin-plot-tbody');
-
-            updateStatsOnly(plots);
-            tbody.innerHTML = '';
-
-            plots.forEach((plot, index) => {
-                if (statusFilter !== 'All' && plot.status !== statusFilter) return;
-                if (searchTxt && !plot.plotNo.toLowerCase().includes(searchTxt) && !plot.tag.toLowerCase().includes(searchTxt)) return;
-
-                const sqftVal = Number(plot.sqft || plot.cents * 435.6).toLocaleString('en-IN', { maximumFractionDigits: 2 });
-                const sqmVal = Number(plot.sqm || plot.cents * 40.4686).toFixed(2);
-                const priceLakhs = (plot.cents * plot.rate).toFixed(2);
-                const priceText = parseFloat(priceLakhs) >= 100 ? `₹${(parseFloat(priceLakhs) / 100).toFixed(2)} Cr` : `₹${priceLakhs} L`;
-
-                const statusColors = {
-                    'Available': 'bg-emeraldbrand-950 text-emerald-300 border-emerald-400/50',
-                    'Reserved': 'bg-tangerine-400/20 text-tangerine-200 border-tangerine-400/60',
-                    'Sold': 'bg-rose-950/90 text-rose-300 border-rose-400/50'
-                };
-
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-white/5 transition';
-                tr.innerHTML = `
-                    <td class="py-3.5 px-3 font-display font-bold text-white">${plot.plotNo}</td>
-                    <td class="py-3.5 px-3 text-white">${Number(plot.cents).toFixed(2)} C</td>
-                    <td class="py-3.5 px-3 text-xs text-white/70">${sqftVal}</td>
-                    <td class="py-3.5 px-3 text-xs text-white/70">${sqmVal}</td>
-                    <td class="py-3.5 px-3 text-white/90">${plot.facing}</td>
-                    <td class="py-3.5 px-3 text-tangerine-200">₹${Number(plot.rate).toFixed(2)} L</td>
-                    <td class="py-3.5 px-3 font-bold text-tangerine-300">${priceText}</td>
-                    <td class="py-3.5 px-3 text-xs text-white/85">${plot.tag}</td>
-                    <td class="py-3.5 px-3">
-                        <select onchange="updatePlotStatus(${index}, this.value)" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold focus:outline-none ${statusColors[plot.status] || statusColors['Available']}">
-                            <option value="Available" ${plot.status === 'Available' ? 'selected' : ''}>Available</option>
-                            <option value="Reserved" ${plot.status === 'Reserved' ? 'selected' : ''}>Reserved</option>
-                            <option value="Sold" ${plot.status === 'Sold' ? 'selected' : ''}>Sold</option>
-                        </select>
-                    </td>
-                    <td class="py-3.5 px-3 text-right whitespace-nowrap space-x-1.5">
-                        <button type="button" onclick="openEditModal(${index})" class="px-3 py-1.5 rounded-lg bg-tangerine-400/20 border border-tangerine-400/50 text-tangerine-200 hover:bg-tangerine-400 hover:text-white text-xs font-semibold transition">
-                            <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
-                        </button>
-                        <button type="button" onclick="deletePlot(${index})" class="px-2.5 py-1.5 rounded-lg bg-rose-950/80 border border-rose-400/30 text-rose-300 hover:bg-rose-800 hover:text-white text-xs transition">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        // Add Extra Plot Live
-        document.getElementById('plot-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const newIndex = adminPlotsCache.length + 1;
-            const centsVal = parseFloat(document.getElementById('plot-cents').value);
-            const newPlot = {
-                id: `plot_${Date.now()}`,
-                orderIndex: newIndex,
-                plotNo: document.getElementById('plot-no').value.trim(),
-                cents: centsVal,
-                sqft: parseFloat((centsVal * 435.6).toFixed(2)),
-                sqm: parseFloat((centsVal * 40.4686).toFixed(2)),
-                facing: document.getElementById('plot-facing').value,
-                rate: parseFloat(document.getElementById('plot-rate').value),
-                tag: document.getElementById('plot-tag').value.trim() || 'Standard Villa Plot',
-                status: document.getElementById('plot-status').value
-            };
-            if (PLOTS_COLLECTION) {
-                await PLOTS_COLLECTION.doc(newPlot.id).set(newPlot);
-                showToast(`${newPlot.plotNo} added live!`);
-            } else {
-                adminPlotsCache.push(newPlot);
-                renderAdminTable();
-            }
-            e.target.reset();
-            document.getElementById('plot-rate').value = '5.50';
-            document.getElementById('plot-tag').value = 'Standard Villa Plot';
-        });
-
-        // Bulk Update All Rates
-        document.getElementById('apply-bulk-rate-btn').addEventListener('click', async () => {
-            const newRate = parseFloat(document.getElementById('bulk-rate-input').value);
-            if (isNaN(newRate) || newRate <= 0) { alert('Enter a valid rate per cent (e.g. 5.75)'); return; }
-            if (PLOTS_COLLECTION) {
-                const batch = db.batch();
-                adminPlotsCache.forEach(p => batch.update(PLOTS_COLLECTION.doc(p.id), { rate: newRate }));
-                await batch.commit();
-                showToast(`All rates updated live to ₹${newRate.toFixed(2)}L/cent!`);
-            } else {
-                adminPlotsCache = adminPlotsCache.map(p => ({ ...p, rate: newRate }));
-                renderAdminTable();
-            }
-            document.getElementById('bulk-rate-input').value = '';
-        });
-
-        document.getElementById('search-plot').addEventListener('input', renderAdminTable);
-        document.getElementById('filter-status-select').addEventListener('change', renderAdminTable);
-
-        document.getElementById('export-btn').addEventListener('click', () => {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(adminPlotsCache, null, 2));
-            const a = document.createElement('a');
-            a.setAttribute("href", dataStr);
-            a.setAttribute("download", "nyra_73_plots_backup.json");
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-        });
-
-        document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
-            if (!confirm('Reset all 73 plots to exact NYRA Plot Layout.pdf measurements?')) return;
-            if (PLOTS_COLLECTION) {
-                const batch = db.batch();
-                adminPlotsCache.forEach(p => batch.delete(PLOTS_COLLECTION.doc(p.id)));
-                buildAll73Plots().forEach(p => batch.set(PLOTS_COLLECTION.doc(p.id), p));
-                await batch.commit();
-                showToast('All 73 plots reset to exact PDF layout!');
-            } else {
-                adminPlotsCache = buildAll73Plots();
-                renderAdminTable();
-            }
-        });
-    </script>
-</body>
-</html>
+PIPELINE.forEach(function(s){$("lead-status").innerHTML+="<option>"+s+"</option>";$("lead-filter").innerHTML+="<option>"+s+"</option>"});
+function leadTable(list,compact){
+ return'<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Plot</th><th>Status</th></tr></thead><tbody>'+
+ list.map(function(l){return"<tr><td>"+esc((l.created_at||"").slice(0,10))+"</td><td>"+esc(l.name)+"</td><td>"+esc(l.mobile)+"</td><td>"+esc(l.plot||"—")+'</td><td><span class="pill lead">'+esc(l.status||"New")+"</span></td></tr>"}).join("")+"</tbody></table></div>";
+}
+function renderLeads(){
+ var f=$("lead-filter").value,q=($("lead-search").value||"").toLowerCase();
+ var list=leads.filter(function(l){return(f==="all"||l.status===f)&&(!q||(l.name+" "+l.mobile+" "+(l.plot||"")).toLowerCase().indexOf(q)>=0)});
+ $("lead-rows").innerHTML=list.length?list.map(function(l){
+  var i=leads.indexOf(l);
+  var opts=PIPELINE.map(function(s){return'<option'+(s===l.status?" selected":"")+">"+s+"</option>"}).join("");
+  var wa="https://wa.me/91"+String(l.mobile).replace(/\D/g,"").slice(-10);
+  return"<tr><td>"+esc((l.created_at||"").slice(0,10))+"</td><td><b>"+esc(l.name)+"</b><br><span class='note'>"+esc(l.language||"")+"</span></td>"+
+  '<td><a href="'+wa+'" target="_blank" rel="noopener">'+esc(l.mobile)+"</a></td><td>"+esc(l.plot||"—")+"</td><td>"+esc(l.budget||"—")+"</td>"+
+  "<td>"+esc(l.visit_date||"—")+(l.visit_time?"<br>"+esc(l.visit_time):"")+'</td><td><select data-status="'+i+'">'+opts+"</select></td>"+
+  '<td><input data-notes="'+i+'" value="'+esc(l.notes||"")+'" placeholder="follow-up note"></td>'+
+  '<td><button class="btn danger small" data-leaddel="'+i+'">Delete</button></td></tr>'}).join("")
+  :'<tr><td colspan="9" class="note">No leads match. Add a lead above — website enquiries arrive on WhatsApp.</td></tr>';
+ document.querySelectorAll("[data-status]").forEach(function(s){s.addEventListener("change",function(){leads[+s.getAttribute("data-status")].status=s.value;save("ds_leads",leads);render()})});
+ document.querySelectorAll("[data-notes]").forEach(function(s){s.addEventListener("change",function(){leads[+s.getAttribute("data-notes")].notes=s.value;save("ds_leads",leads)})});
+ document.querySelectorAll("[data-leaddel]").forEach(function(b){b.addEventListener("click",function(){if(confirm("Delete this lead?")){leads.splice(+b.getAttribute("data-leaddel"),1);save("ds_leads",leads);render()}})});
+}
+$("lead-filter").addEventListener("change",renderLeads);
+$("lead-search").addEventListener("input",renderLeads);
+$("lead-form").addEventListener("submit",function(e){e.preventDefault();var f=e.target;
+ leads.unshift({id:"L"+Date.now().toString(36),created_at:new Date().toISOString(),name:f.name.value.trim(),mobile:f.mobile.value.trim(),
+  plot:f.plot.value.trim(),budget:f.budget.value,language:f.language.value,visit_date:f.visit_date.value,visit_time:"",visitors:"",
+  project:"NYRA — Anaikatti",status:f.status.value,notes:f.notes.value.trim(),source:"admin"});
+ save("ds_leads",leads);f.reset();render();});
+$("export-csv").addEventListener("click",function(){
+ var head=["created_at","name","mobile","project","plot","budget","language","visit_date","visit_time","visitors","status","source","notes"];
+ var csv=head.join(",")+"\n"+leads.map(function(l){return head.map(function(k){return'"'+String(l[k]==null?"":l[k]).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ download("nyra-leads.csv",csv,"text/csv");});
+function renderVisits(){
+ var list=leads.filter(function(l){return l.visit_date}).sort(function(a,b){return a.visit_date<b.visit_date?-1:1});
+ $("visit-rows").innerHTML=list.length?list.map(function(l){
+  var wa="https://wa.me/91"+String(l.mobile).replace(/\D/g,"").slice(-10)+"?text="+encodeURIComponent("Hello "+l.name+", Dream Square NYRA Anaikatti site visit confirm pannalama? Date: "+l.visit_date);
+  return"<tr><td><b>"+esc(l.visit_date)+"</b></td><td>"+esc(l.visit_time||"—")+"</td><td>"+esc(l.name)+"</td><td>"+esc(l.mobile)+"</td><td>"+esc(l.visitors||"—")+"</td><td>"+esc(l.plot||"—")+'</td><td><span class="pill lead">'+esc(l.status||"New")+'</span></td><td><a class="btn wa small" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></td></tr>'}).join("")
+  :'<tr><td colspan="8" class="note">No site visits yet. Bookings from the website arrive on WhatsApp — add them as leads with a visit date.</td></tr>';
+}
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+var sf=$("settings-form");sf.rate.value=settings.rate;sf.phone.value=settings.phone;sf.email.value=settings.email;sf.instagram.value=settings.instagram;
+sf.addEventListener("submit",function(e){e.preventDefault();settings={rate:+sf.rate.value||550000,phone:sf.phone.value,email:sf.email.value,instagram:sf.instagram.value};save("ds_settings",settings);render();alert("Saved in this browser.")});
+function render(){stats();renderPlots();renderLeads();renderVisits()}
+render();
+// First open (or only demo data): auto-load the published 73 real plots so
+// statuses can be edited immediately.
+if(!plots.length||plots.every(function(p){return p.demo})){
+ fetch("data/plots.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+  if(d.plots&&d.plots.length){plots=d.plots;if(d.indicative_rate_per_cent_inr)settings.rate=d.indicative_rate_per_cent_inr;
+   save("ds_plots_admin",plots);save("ds_settings",settings);render();}
+ }).catch(function(){});
+}
+})();
+</script>
+</body></html>
