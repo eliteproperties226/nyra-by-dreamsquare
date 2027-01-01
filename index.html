@@ -398,7 +398,7 @@
                     <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">NYRA Layout</h2>
                 </div>
                 <div class="glass-card rounded-3xl p-3 sm:p-5">
-                    <img src="layout-plan-v2.jpg" alt="NYRA by Dreamsquare Layout Plan, Anaikatti" class="w-full h-auto rounded-2xl" loading="lazy">
+                    <img src="layout-plan-v2.jpg" alt="NYRA by Dream Square DTCP Villa Plots Layout Plan, Kulukur Anaikatti" class="w-full h-auto rounded-2xl" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
@@ -558,6 +558,7 @@
             </div>
             <nav aria-label="NYRA Anaikatti pages" class="flex flex-wrap gap-x-5 gap-y-2 text-sm pb-8">
 <a href="anaikatti-land.html" class="text-white/80 hover:text-tangerine-300">Anaikatti Land</a>
+<a href="anaikatti-farmland.html" class="text-white/80 hover:text-tangerine-300">Anaikatti Farmland Guide</a>
 <a href="anaikatti-plots.html" class="text-white/80 hover:text-tangerine-300">Anaikatti Plots</a>
 <a href="dtcp-approved-plots-anaikatti.html" class="text-white/80 hover:text-tangerine-300">DTCP Approved Plots Anaikatti</a>
 <a href="anaikatti-location.html" class="text-white/80 hover:text-tangerine-300">Anaikatti Location</a>
@@ -608,7 +609,7 @@
         <button id="lightbox-close" type="button" aria-label="Close Lightbox" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-tangerine-400 text-white hover:bg-tangerine-500 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-xl"></i></button>
         <button id="lightbox-prev" type="button" aria-label="Previous Image" class="absolute left-2 sm:left-6 w-11 h-11 rounded-full bg-forest-800/90 border border-white/25 text-white hover:bg-tangerine-400 flex items-center justify-center transition"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="max-w-5xl w-full text-center px-10 sm:px-14">
-            <img id="lightbox-img" src="" alt="" class="max-h-[72vh] sm:max-h-[78vh] mx-auto rounded-2xl border border-white/25 shadow-2xl object-contain">
+            <img id="lightbox-img" src="" alt="NYRA Anaikatti villa plots gallery image" decoding="async" class="max-h-[72vh] sm:max-h-[78vh] mx-auto rounded-2xl border border-white/25 shadow-2xl object-contain">
             <p id="lightbox-caption" class="mt-4 font-display text-sm sm:text-lg text-white tracking-wide"></p>
             <p id="lightbox-counter" class="text-xs text-tangerine-300 mt-1"></p>
         </div>
@@ -727,16 +728,16 @@
 
         // 2. Gallery
         const galleryImages = [
-            { src: 'image_1.png', title: 'Grand Entrance Archway' },
-            { src: 'image_2.jpeg', title: 'Anaikatti Forest View' },
-            { src: 'image_3.png', title: 'Cynosure Clubhouse' },
-            { src: 'image_4.png', title: 'Infinity Edge Pool' },
-            { src: 'image_5.png', title: 'Luxury Villa Model' },
-            { src: 'image_6.png', title: '30ft Wide Avenue Roads' },
-            { src: 'image_7.png', title: 'Cascading Waterfall Zone' },
-            { src: 'image_8.png', title: 'Open Air Theater' },
-            { src: 'image_9.png', title: 'Fish Pond' },
-            { src: 'image_10.png', title: 'Tower Restaurant' }
+            { src: 'image_1.png', title: 'NYRA Anaikatti Grand Entrance Archway' },
+            { src: 'image_2.jpeg', title: 'Anaikatti Forest View near NYRA Villa Plots' },
+            { src: 'image_3.png', title: 'NYRA Anaikatti Cynosure Clubhouse' },
+            { src: 'image_4.png', title: 'NYRA Anaikatti Infinity Edge Pool' },
+            { src: 'image_5.png', title: 'NYRA Anaikatti Luxury Villa Model' },
+            { src: 'image_6.png', title: 'NYRA Anaikatti 30ft Wide Avenue Roads' },
+            { src: 'image_7.png', title: 'NYRA Anaikatti Cascading Waterfall Zone' },
+            { src: 'image_8.png', title: 'NYRA Anaikatti Open Air Theater' },
+            { src: 'image_9.png', title: 'NYRA Anaikatti Fish Pond' },
+            { src: 'image_10.png', title: 'NYRA Anaikatti Tower Restaurant' }
         ];
         let currentLightboxIndex = 0;
 
@@ -747,11 +748,11 @@
                 const loopItems = [...galleryImages, ...galleryImages];
                 marqueeTrack.innerHTML = loopItems.map((img, i) => {
                     const realIdx = i % galleryImages.length;
-                    return `<button type="button" onclick="openLightbox(${realIdx})" class="group relative shrink-0 w-36 sm:w-48 h-24 sm:h-28 rounded-xl overflow-hidden border border-white/15 hover:border-tangerine-400 transition"><img src="${img.src}" alt="${img.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent flex items-end p-2"><span class="text-[10px] sm:text-xs font-medium text-white truncate">${img.title}</span></div></button>`;
+                    return `<button type="button" onclick="openLightbox(${realIdx})" class="group relative shrink-0 w-36 sm:w-48 h-24 sm:h-28 rounded-xl overflow-hidden border border-white/15 hover:border-tangerine-400 transition"><img src="${img.src}" alt="${img.title}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent flex items-end p-2"><span class="text-[10px] sm:text-xs font-medium text-white truncate">${img.title}</span></div></button>`;
                 }).join('');
             }
             if (galleryGrid) {
-                galleryGrid.innerHTML = galleryImages.map((img, idx) => `<button type="button" onclick="openLightbox(${idx})" class="group glass-card rounded-2xl overflow-hidden text-left transition hover:border-tangerine-400"><div class="relative aspect-[4/3] overflow-hidden bg-forest-950"><img src="${img.src}" alt="${img.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"></div><div class="p-3"><p class="text-[10px] text-tangerine-300 uppercase tracking-wider">View ${String(idx + 1).padStart(2, '0')}</p><p class="text-xs sm:text-sm font-semibold text-white mt-0.5 truncate">${img.title}</p></div></button>`).join('');
+                galleryGrid.innerHTML = galleryImages.map((img, idx) => `<button type="button" onclick="openLightbox(${idx})" class="group glass-card rounded-2xl overflow-hidden text-left transition hover:border-tangerine-400"><div class="relative aspect-[4/3] overflow-hidden bg-forest-950"><img src="${img.src}" alt="${img.title}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"></div><div class="p-3"><p class="text-[10px] text-tangerine-300 uppercase tracking-wider">View ${String(idx + 1).padStart(2, '0')}</p><p class="text-xs sm:text-sm font-semibold text-white mt-0.5 truncate">${img.title}</p></div></button>`).join('');
             }
         }
         function openLightbox(i) { currentLightboxIndex = i; updateLightbox(); document.getElementById('lightbox-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
