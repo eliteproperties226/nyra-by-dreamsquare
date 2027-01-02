@@ -1,5 +1,5 @@
 {
-  "note": "73 plots, sizes from current NYRA plot layout PDF supplied by Muthu 2027-01-02 (layout plan + area table, total 1011.64 cents / 440669.66 sqft). Price Rs 5.5 lakh/cent confirmed by Muthu 2027-01-01; totals are estimates, confirm on WhatsApp 84282 00777. Plot status confirmed by Muthu 2027-01-02: sold = 11, 12, 18, 19, 20, 28, 29, 36, 52 (9 plots); all other 64 plots available. Confirm current availability on WhatsApp before booking. Facing derived from current layout (compass N up): west-column plots face West to their 25ft road, east-column plots face East, plots 1-6 North to 30ft road, plots 7-8 South to 30ft road (dual road access - confirm exact facing on site visit); admin can correct facing.",
+  "note": "73 plots, sizes from current NYRA plot layout PDF supplied by Muthu 2027-01-02 (layout plan + area table, total 1011.64 cents / 440669.66 sqft). Price Rs 5.5 lakh/cent confirmed by Muthu 2027-01-01, except Plot 69 at Rs 6 lakh/cent confirmed by Muthu 2027-01-02 (rate_per_cent field); totals are estimates, confirm on WhatsApp 84282 00777. Plot status confirmed by Muthu 2027-01-02: sold = 11, 12, 18, 19, 20, 28, 29, 36, 52 (9 plots); all other 64 plots available. Confirm current availability on WhatsApp before booking. Facing derived from current layout (compass N up): west-column plots face West to their 25ft road, east-column plots face East, plots 1-6 North to 30ft road, plots 7-8 South to 30ft road (dual road access - confirm exact facing on site visit); admin can correct facing.",
   "project": "NYRA — Anaikatti",
   "total_plots": 73,
   "size_range_cents": "9.24-22.29",
@@ -555,7 +555,8 @@
       "sqft": 7500,
       "sqm": 697.03,
       "facing": "East",
-      "status": "available"
+      "status": "available",
+      "rate_per_cent": 600000
     },
     {
       "number": "70",
