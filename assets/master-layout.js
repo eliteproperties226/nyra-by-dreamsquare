@@ -131,7 +131,7 @@
     document.querySelectorAll("#ml-grid .plot-card").forEach(function (c) {
       c.classList.toggle("sel", c.getAttribute("data-plot") === String(p.number));
     });
-    var total = p.cents * rate;
+    var prate = p.rate_per_cent || rate; var total = p.cents * prate;
     var msg = encodeURIComponent("Hello Dream Square, NYRA Anaikatti Plot " + p.number +
       " (" + p.cents + " cents) details venum. Availability confirm pannunga.");
     detail.style.display = "block";
@@ -140,7 +140,7 @@
       (p.sqft ? " · " + Number(p.sqft).toLocaleString("en-IN") + " sq.ft" : "") + "</h3>" +
       "<p><span class='plot-status'>" + statusLabel(p.status) + "</span>" +
       (p.facing ? " · " + T.facing + ": " + p.facing : "") + "</p>" +
-      "<p>" + T.perCent + ": <strong>₹5.5 lakh</strong> · " + T.total + ": <strong>" + lakh(total) + "*</strong></p>" +
+      "<p>" + T.perCent + ": <strong>₹" + (prate/100000) + " lakh</strong> · " + T.total + ": <strong>" + lakh(total) + "*</strong></p>" +
       "<p class='note'>" + T.estimateNote + "</p>" +
       "<p style='margin-top:14px'><a class='btn wa' target='_blank' rel='noopener' href='https://wa.me/918428200777?text=" + msg + "'>" + T.enquire + "</a> " +
       "<a class='btn ghost' href='" + visitUrl + "?plot=" + p.number + "'>" + T.bookVisit + "</a></p>";
@@ -163,7 +163,7 @@
     list.sort(function (a, b) {
       if (sort === "cents-asc") return a.cents - b.cents;
       if (sort === "cents-desc") return b.cents - a.cents;
-      if (sort === "price-asc") return a.cents - b.cents;
+      if (sort === "price-asc") return a.cents * (a.rate_per_cent || rate) - b.cents * (b.rate_per_cent || rate);
       return Number(a.number) - Number(b.number);
     });
     var by = {};
@@ -187,7 +187,7 @@
         "<span class='plot-status'>" + statusLabel(p.status) + "</span>" +
         "<span class='plot-meta'>" + p.cents + " " + T.cents +
         (p.sqft ? " · " + Number(p.sqft).toLocaleString("en-IN") + " sq.ft" : "") + (p.facing ? " · " + T.facing + ": " + p.facing : "") + "</span>" +
-        "<span class='plot-price'>" + lakh(p.cents * rate) + "*</span>";
+        "<span class='plot-price'>" + lakh(p.cents * (p.rate_per_cent || rate)) + "*</span>";
       b.addEventListener("click", function () {
         showDetail(p);
         if (positions[p.number]) centreOn(positions[p.number]);

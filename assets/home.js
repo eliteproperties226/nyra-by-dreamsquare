@@ -74,7 +74,7 @@
     var meta = document.createElement("span"); meta.className = "plot-meta";
     meta.textContent = p.cents + " " + T.cents + " · " + Math.round(p.sqft).toLocaleString("en-IN") + " " + T.sqft + (p.facing ? " · " + T.facing + ": " + (T[p.facing] || p.facing) : "");
     var price = document.createElement("span"); price.className = "plot-price";
-    price.textContent = money(p.cents * rate) + "*";
+    price.textContent = money(p.cents * (p.rate_per_cent || rate)) + "*";
     var note = document.createElement("span"); note.className = "plot-meta";
     note.textContent = T.est + " · " + T.enquire;
     [no, st, meta, price, note].forEach(function (n) { a.appendChild(n); });
@@ -97,7 +97,7 @@
     list.sort(function (a, b) {
       if (s === "size-asc") return a.cents - b.cents;
       if (s === "size-desc") return b.cents - a.cents;
-      if (s === "price-asc") return a.cents - b.cents;
+      if (s === "price-asc") return a.cents * (a.rate_per_cent || rate) - b.cents * (b.rate_per_cent || rate);
       return (+a.number) - (+b.number);
     });
     grid.textContent = "";
@@ -124,7 +124,7 @@
       set(".hl-badge", T[k] + " · " + T.plot + " " + p.number);
       set(".cents", p.cents.toFixed(2).replace(/0$/, ""));
       set("h3", T.cents + " · " + Math.round(p.sqft).toLocaleString("en-IN") + " " + T.sqft);
-      set(".price", money(p.cents * rate) + "*");
+      set(".price", money(p.cents * (p.rate_per_cent || rate)) + "*");
       var st = el.querySelector(".hl-status");
       if (st) st.textContent = statusLabel(p.status);
     });
